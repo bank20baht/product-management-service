@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  product-management-api:
+    container_name: product-management.api
+    build:
+      context: ./product-management-api/
+      dockerfile: Dockerfile
+    ports:
+      - "4000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - MS_SQL_URL=Server=localhost,1433;Database=FASME;User Id=SA;Password=MyStrongPass123;TrustServerCertificate=True;
+      - CORS_ORIGIN=http://localhost:4200
