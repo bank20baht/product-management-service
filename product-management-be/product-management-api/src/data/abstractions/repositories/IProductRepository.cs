@@ -1,7 +1,13 @@
+using ProductManangent.Dto;
 using ProductManangent.Entity;
 namespace ProductManangent.IRepository;
 
 public interface IProductRepository
 {
-    Task<List<Product>> listProductAsync(string name, string sku, int price, decimal stock, string category, CancellationToken cancellationToken);
+    Task<List<Product>> ListProductAsync(ListProductQueryParams param, CancellationToken cancellationToken);
+    Task<bool> IsDuplicateSkuAsync(string sku, CancellationToken cancellationToken);
+    Task<Product> AddNewProductAsync(Product model, CancellationToken cancellationToken);
+    Task<bool> UpdateProductAsync(string productId, decimal quantity, CancellationToken cancellationToken);
+    Task<List<Product>> SearchProductAsync(string keyword, CancellationToken cancellationToken);
+    Task<int> BulkUpdatePriceAsync(CancellationToken cancellationToken);
 }

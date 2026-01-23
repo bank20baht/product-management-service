@@ -1,5 +1,6 @@
 using MediatR;
 using ProductManangent.Dto;
+using ProductManangent.Query;
 using Shared.Extensions;
 
 namespace ProductManangent.Controller;
@@ -21,6 +22,16 @@ public static class ProductController
                 category = "อาหาร"
             };
             return TypedResults.Created("", mockResponse);
+        });
+
+        productRoutes.MapListWithCommonResponses("", async (
+            [AsParameters] ListProductQueryParams parameters,
+            IMediator mediator,
+            CancellationToken cancellationToken
+        ) =>
+        {
+            var response = await mediator.Send(new ListProductQuery(parameters), cancellationToken);
+            return TypedResults.Ok(response);
         });
     }
 }
