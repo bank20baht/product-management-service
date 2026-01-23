@@ -31,7 +31,7 @@ public class ProductRepository(ISqlConnectionFactory connectionFactory) : IProdu
 
         var whereClauses = new List<string>
         {
-           
+
         };
 
         if (!string.IsNullOrEmpty(param.category))

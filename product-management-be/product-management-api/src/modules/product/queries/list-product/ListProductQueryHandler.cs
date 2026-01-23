@@ -4,6 +4,7 @@ using ProductManangent.IRepository;
 using ProductManangent.Query;
 
 namespace ProductManangent.QueryHandler;
+
 public class ListProductQueryHandler(IProductRepository productRepository) : IRequestHandler<ListProductQuery, List<Product>>
 {
     private readonly IProductRepository _productRepository = productRepository;
