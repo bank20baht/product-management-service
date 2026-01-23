@@ -1,0 +1,47 @@
+name: Build & Push Frontend + Backend
+
+on:
+  push:
+    tags:
+      - "*"
+
+jobs:
+  frontend:
+    name: Build Frontend Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Docker login
+        run: |
+          echo "${{ secrets.DOCKER_PASSWORD }}" | \
+          docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+      - name: Build & Push Frontend
+        run: |
+          cd product-management-web
+          docker build -t ${{ secrets.FRONTEND_IMAGE }}:${{ github.ref_name }} .
+          docker push ${{ secrets.FRONTEND_IMAGE }}:${{ github.ref_name }}
+
+  backend:
+    name: Build Backend Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Docker login
+        run: |
+          echo "${{ secrets.DOCKER_PASSWORD }}" | \
+          docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+      - name: Build & Push Backend
+        run: |
+          cd product-management-be
+          docker build -t ${{ secrets.BACKEND_IMAGE }}:${{ github.ref_name }} .
+          docker push ${{ secrets.BACKEND_IMAGE }}:${{ github.ref_name }}
