@@ -1,19 +1,22 @@
 FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS base
 WORKDIR /app
+EXPOSE 8080
 
 FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
 WORKDIR /src
-
-COPY product-management-api.csproj ./
-RUN dotnet restore "product-management-api.csproj"
-
 COPY . .
-RUN dotnet publish "product-management-api.csproj" -c Release -o /app/publish /p:UseAppHost=false
+RUN dotnet restore "product-management-api/product-management-api.csproj"
+
+WORKDIR "/src"
+RUN dotnet build "product-management-api/product-management-api.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "product-management-api/product-management-api.csproj" -c Release -o /app/publish
 
 FROM base AS final
 WORKDIR /app
 
-COPY --from=build /app/publish .
+COPY --from=publish /app/publish .
 
 ENV TZ='Asia/Bangkok'
 RUN apk add --no-cache tzdata
