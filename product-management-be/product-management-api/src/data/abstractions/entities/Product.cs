@@ -7,5 +7,6 @@ public class Product
     public decimal price { get; set; }
     public int stock { get; set; }
     public string category { get; set; }
-    public DateTime createAt { get; set; }
+    public DateTimeOffset created_at { get; set; }
+    public DateTimeOffset? updated_at { get; set; }
 }

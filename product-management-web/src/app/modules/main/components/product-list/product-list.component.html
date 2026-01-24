@@ -1,0 +1,46 @@
+<div class="table-wrapper">
+  <div class="table-container">
+    <table class="data-table">
+      <thead class="data-table__head">
+        <tr class="data-table__row data-table__row--head">
+          <th class="data-table__cell data-table__cell--index">No.</th>
+
+          <th
+            class="data-table__cell"
+            *ngFor="let column of columns"
+          >
+            {{ columnDisplayNames[column] || (column | titlecase) }}
+          </th>
+
+          <th class="data-table__cell data-table__cell--action"></th>
+        </tr>
+      </thead>
+
+      <tbody class="data-table__body">
+        <tr
+          class="data-table__row"
+          *ngFor="let item of items; let i = index"
+          (click)="handleClickRow(item.group_id)"
+          (keypress)="handleKeyPress($event, item.group_id)"
+          [class.data-table__row--last]="i === items.length - 1"
+          tabindex="0"
+        >
+          <td class="data-table__cell data-table__cell--index">
+            {{ i + 1 }}
+          </td>
+
+          <td
+            class="data-table__cell"
+            *ngFor="let column of columns"
+          >
+            {{ item[column] }}
+          </td>
+
+          <td class="data-table__cell data-table__cell--action">
+            <button class="data-table__action-btn">Sell</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
