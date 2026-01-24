@@ -19,8 +19,8 @@ public static class Program
 
         var configuration = new Configuration.Configuration();
         SwaggerConfiguration.ConfigurationServices(builder.Services);
-        DependencyInjectionConfiguration.ConfigureServices(builder.Services, configuration);
         SharedDependencyInjection.ConfigureServices(builder.Services);
+        DependencyInjectionConfiguration.ConfigureServices(builder.Services, configuration);
 
         JwtTokenConfiguration.ConfigureServices(builder.Services);
         SerilogConfiguration.ConfigureHost(builder.Host);

@@ -5,6 +5,7 @@ using MediatR;
 using ProductManangent.DatabaseContext;
 using ProductManangent.IRepository;
 using ProductManangent.Repository;
+using ProductManangent.Validator;
 using Shared.DatabaseContext;
 using Shared.IRepository;
 using Shared.Repository;
@@ -38,5 +39,7 @@ public static class DependencyInjectionConfiguration
         services.AddScoped<ISqlConnectionFactory, SqlConnectionFactory>();
         services.AddSingleton(configuration);
         services.AddScoped<IProductRepository, ProductRepository>();
+
+        services.AddValidatorsFromAssemblyContaining<AddProductCommandValidator>();
     }
 }

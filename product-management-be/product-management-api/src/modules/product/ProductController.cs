@@ -1,4 +1,5 @@
 using MediatR;
+using ProductManangent.Command;
 using ProductManangent.Dto;
 using ProductManangent.Query;
 using Shared.Extensions;
@@ -13,15 +14,8 @@ public static class ProductController
 
         productRoutes.MapPostWithCommonResponses("", async (AddProductRequestBodyDto body, IMediator mediator, CancellationToken cancellationToken) =>
         {
-            var mockResponse = new AddProductRequestResponseDto
-            {
-                name = "ข้าวผัด",
-                sku = "FOOD001",
-                price = 45,
-                stock = 20,
-                category = "อาหาร"
-            };
-            return TypedResults.Created("", mockResponse);
+            var response = await mediator.Send(new AddProductCommand(body), cancellationToken);
+            return TypedResults.Created("", response);
         });
 
         productRoutes.MapListWithCommonResponses("", async (

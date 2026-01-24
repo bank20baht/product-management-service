@@ -9,9 +9,36 @@ namespace ProductManangent.Repository;
 public class ProductRepository(ISqlConnectionFactory connectionFactory) : IProductRepository
 {
     private readonly ISqlConnectionFactory _connectionFactory = connectionFactory;
-    public Task<Product> AddNewProductAsync(Product model, CancellationToken cancellationToken)
+    public async Task<Product> AddNewProductAsync(AddProductRequestBodyDto model, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        await using var connection = _connectionFactory.CreateConnection();
+
+        var sql = """
+        INSERT INTO Products ([name], sku, price, stock, category)
+        OUTPUT
+            INSERTED.Id,
+            INSERTED.[name],
+            INSERTED.sku,
+            INSERTED.price,
+            INSERTED.stock,
+            INSERTED.category,
+            INSERTED.created_at
+        VALUES
+            (@name, @sku, @price, @stock, @category);
+        """;
+
+        var product = await connection.QuerySingleAsync<Product>(
+            sql,
+            new
+            {
+                model.name,
+                model.sku,
+                model.price,
+                model.stock,
+                model.category
+            });
+
+        return product;
     }
 
     public Task<int> BulkUpdatePriceAsync(CancellationToken cancellationToken)
@@ -19,9 +46,18 @@ public class ProductRepository(ISqlConnectionFactory connectionFactory) : IProdu
         throw new NotImplementedException();
     }
 
-    public Task<bool> IsDuplicateSkuAsync(string sku, CancellationToken cancellationToken)
+    public async Task<bool> IsDuplicateSkuAsync(string sku, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        await using var connection = _connectionFactory.CreateConnection();
+
+        var sql = @"SELECT 1 FROM Products WHERE sku = @sku";
+
+        var result = await connection.QueryAsync<int>(
+            sql,
+            new { sku }
+        );
+
+        return result.Any();
     }
 
     public async Task<List<Product>> ListProductAsync(ListProductQueryParams param, CancellationToken cancellationToken)
