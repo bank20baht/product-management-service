@@ -1,5 +1,6 @@
+import { Product } from '@/shared';
 import { CommonModule } from '@angular/common';
-import { Component, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'pmw-product-list',
@@ -8,11 +9,13 @@ import { Component, Input, Output } from '@angular/core';
   styleUrl: './product-list.component.scss',
 })
 export class ProductListComponent {
-  @Input() items!: any[];
+  @Input() items!: Product[];
   @Input() columnDisplayNames: { [key: string]: string } = {};
   @Input() clickRowCallBank!: (rowClicked: string) => void;
 
-  columns: string[] = [];
+  @Output() clickAction = new EventEmitter<string>();
+
+  columns: (keyof Product)[] = [];
 
   handleClickRow(rowClicked: string) {
     if (this.clickRowCallBank) {
@@ -32,9 +35,9 @@ export class ProductListComponent {
 
   private extractColumns(): void {
     if (this.columnDisplayNames && Object.keys(this.columnDisplayNames).length > 0) {
-      this.columns = Object.keys(this.columnDisplayNames);
+      this.columns = Object.keys(this.columnDisplayNames) as (keyof Product)[];
     } else if (this.items && this.items.length > 0) {
-      this.columns = Object.keys(this.items[0]);
+      this.columns = Object.keys(this.items[0]) as (keyof Product)[];
     } else {
       this.columns = [];
     }
