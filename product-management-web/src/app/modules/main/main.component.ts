@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { Product } from '@/shared';
 import { ToastrService } from 'ngx-toastr';
-import { ProductService } from '@/services';
+import { ProductService, SseService } from '@/services';
 import {
   ProductListComponent,
   ProductListFilterComponent,
   ProductListSummaryComponent,
 } from './components';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'pmw-main',
@@ -17,6 +18,8 @@ import {
 export class MainComponent {
   toastService = inject(ToastrService);
   productService = inject(ProductService);
+  sseService = inject(SseService);
+  private sub?: Subscription;
 
   listProduct: Product[] = [];
 
@@ -24,6 +27,14 @@ export class MainComponent {
 
   ngOnInit() {
     this.fetchListProduct();
+    this.sub = this.sseService.connect('http://localhost:4000/api/sse/product').subscribe({
+      next: (msg) => {
+        this.fetchListProduct();
+      },
+      error: () => {
+        console.error('SSE disconnected ❌ Error');
+      },
+    });
   }
 
   fetchListProduct() {

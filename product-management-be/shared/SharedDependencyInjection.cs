@@ -45,6 +45,7 @@ public static class SharedDependencyInjection
         });
 
         services.AddMediatR(Assembly.GetExecutingAssembly());
+        services.AddSingleton<SseEventBus>();
 
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(LoggingPipelineBehavior<,>));
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationPipelineBehavior<,>));

@@ -13,7 +13,7 @@ public static class SharedWebApplication
         application.UseAuthorization();
         application.UseResponseCompression();
         application.UseMiddleware<RequestHeaderMiddleware>();
-        application.UseMiddleware<RequestResponseLoggingMiddleware>();
+        // application.UseMiddleware<RequestResponseLoggingMiddleware>();
         application.UseMiddleware<ExceptionHandlingMiddleware>();
 
         application.Lifetime.ApplicationStarted.Register(() =>
