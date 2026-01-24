@@ -15,9 +15,10 @@ public static class ProductController
 
         var semaphores = new ConcurrentDictionary<string, SemaphoreSlim>();
 
-        productRoutes.MapPostWithCommonResponses("", async (AddProductRequestBodyDto body, IMediator mediator, CancellationToken cancellationToken) =>
+        productRoutes.MapPostWithCommonResponses("", async (AddProductRequestBodyDto body, IMediator mediator, SseEventBus bus, CancellationToken cancellationToken) =>
         {
             var response = await mediator.Send(new AddProductCommand(body), cancellationToken);
+            await bus.PublishAsync($"item-added{body.sku}");
             return TypedResults.Created("", response);
         });
 
@@ -31,7 +32,7 @@ public static class ProductController
             return TypedResults.Ok(response);
         });
 
-        productRoutes.MapPostWithCommonResponses("sell", async (SellProductRequestBodyDto body, IMediator mediator, CancellationToken cancellationToken) =>
+        productRoutes.MapPostWithCommonResponses("sell", async (SellProductRequestBodyDto body, IMediator mediator, SseEventBus bus, CancellationToken cancellationToken) =>
         {
             var semaphore = semaphores.GetOrAdd(body.sku, new SemaphoreSlim(1, 1));
             await semaphore.WaitAsync();
@@ -46,6 +47,7 @@ public static class ProductController
             }
             finally
             {
+                await bus.PublishAsync($"item-sell{body.sku}");
                 semaphore.Release();
             }
 
