@@ -2,11 +2,15 @@ import { Component, inject } from '@angular/core';
 import { Product } from '@/shared';
 import { ToastrService } from 'ngx-toastr';
 import { ProductService } from '@/services';
-import { ProductListComponent, ProductListFilterComponent } from './components';
+import {
+  ProductListComponent,
+  ProductListFilterComponent,
+  ProductListSummaryComponent,
+} from './components';
 
 @Component({
   selector: 'pmw-main',
-  imports: [ProductListComponent, ProductListFilterComponent],
+  imports: [ProductListComponent, ProductListFilterComponent, ProductListSummaryComponent],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
 })
