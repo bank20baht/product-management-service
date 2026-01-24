@@ -12,7 +12,10 @@ export class LoaderService {
   private loaderRef: ComponentRef<LoaderComponent> | null = null;
   private showCount = 0;
 
-  constructor(private appRef: ApplicationRef, private injector: EnvironmentInjector) {}
+  constructor(
+    private appRef: ApplicationRef,
+    private injector: EnvironmentInjector,
+  ) {}
 
   show(): void {
     this.showCount++;
@@ -33,7 +36,6 @@ export class LoaderService {
     overlayContainer.style.cssText = `
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.5);
       display: flex;
       justify-content: center;
       align-items: center;

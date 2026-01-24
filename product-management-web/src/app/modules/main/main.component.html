@@ -1,4 +1,7 @@
-<p>main works!</p>
 <pmw-product-list-filter (selectValueChange)="handleSelectChangeValue($event)" />
-<pmw-product-list [items]="listProduct" [columnDisplayNames]="columnDisplayNames" />
+<pmw-product-list
+  [items]="listProduct"
+  [columnDisplayNames]="columnDisplayNames"
+  (clickAction)="handleClickActionButton($event)"
+/>
 <pmw-product-list-summary [items]="listProduct" />

@@ -6,4 +6,9 @@ export type Product = {
   stock: number;
   category: string;
   createAt: string;
-}
+};
+
+export type SellProductRequestBodyDto = {
+  sku: string;
+  quantity: number;
+};

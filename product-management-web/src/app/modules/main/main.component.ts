@@ -36,6 +36,20 @@ export class MainComponent {
       },
     });
   }
+
+  async handleClickActionButton(sku: string) {
+    this.productService.sellProduct(sku).subscribe({
+      next: () => {
+        this.fetchListProduct();
+        this.toastService.success('ขายสำเร็จ');
+      },
+      error: (error) => {
+        console.error(error);
+        this.toastService.error('ขายไม่สำเร็จ');
+      },
+    });
+  }
+
   columnDisplayNames: { [key: string]: string } = {
     name: 'Product Name',
     sku: 'SKU',
