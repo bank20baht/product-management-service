@@ -5,10 +5,7 @@
         <tr class="data-table__row data-table__row--head">
           <th class="data-table__cell data-table__cell--index">No.</th>
 
-          <th
-            class="data-table__cell"
-            *ngFor="let column of columns"
-          >
+          <th class="data-table__cell" *ngFor="let column of columns">
             {{ columnDisplayNames[column] || (column | titlecase) }}
           </th>
 
@@ -20,24 +17,38 @@
         <tr
           class="data-table__row"
           *ngFor="let item of items; let i = index"
-          (click)="handleClickRow(item.group_id)"
-          (keypress)="handleKeyPress($event, item.group_id)"
           [class.data-table__row--last]="i === items.length - 1"
           tabindex="0"
+          [ngClass]="item.stock <= 0 ? 'cell-red' : 'cell-white'"
         >
           <td class="data-table__cell data-table__cell--index">
             {{ i + 1 }}
           </td>
-
-          <td
-            class="data-table__cell"
-            *ngFor="let column of columns"
-          >
-            {{ item[column] }}
-          </td>
+          @for (column of columns; track $index) {
+            <td
+              class="data-table__cell"
+              [class.data-table__cell--number]="column === 'price' || column === 'stock'"
+            >
+              @if (column === 'price') {
+                {{ item[column] | number: '1.2-2' }}
+              } @else if (column === 'stock') {
+                <span [ngClass]="item[column] < 10 ? 'low-stock' : ''">
+                  {{ item[column] | number: '1.0-0' }}
+                </span>
+              } @else {
+                {{ item[column] }}
+              }
+            </td>
+          }
 
           <td class="data-table__cell data-table__cell--action">
-            <button class="data-table__action-btn">Sell</button>
+            <button
+              class="data-table__action-btn"
+              [disabled]="item.stock === 0"
+              (click)="clickAction.emit(item.sku)"
+            >
+              Sell
+            </button>
           </td>
         </tr>
       </tbody>

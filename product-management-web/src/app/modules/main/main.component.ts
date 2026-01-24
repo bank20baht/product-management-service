@@ -1,12 +1,16 @@
 import { Component, inject } from '@angular/core';
-import { ProductListComponent } from './components/product-list/product-list.component';
 import { Product } from '@/shared';
 import { ToastrService } from 'ngx-toastr';
 import { ProductService } from '@/services';
+import {
+  ProductListComponent,
+  ProductListFilterComponent,
+  ProductListSummaryComponent,
+} from './components';
 
 @Component({
   selector: 'pmw-main',
-  imports: [ProductListComponent],
+  imports: [ProductListComponent, ProductListFilterComponent, ProductListSummaryComponent],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
 })
@@ -16,8 +20,14 @@ export class MainComponent {
 
   listProduct: Product[] = [];
 
+  filterListProductBy: string | null = null;
+
   ngOnInit() {
-    this.productService.listProduct().subscribe({
+    this.fetchListProduct();
+  }
+
+  fetchListProduct() {
+    this.productService.listProduct(this.filterListProductBy).subscribe({
       next: (response) => {
         this.listProduct = response;
       },
@@ -26,6 +36,20 @@ export class MainComponent {
       },
     });
   }
+
+  async handleClickActionButton(sku: string) {
+    this.productService.sellProduct(sku).subscribe({
+      next: () => {
+        this.fetchListProduct();
+        this.toastService.success('ขายสำเร็จ');
+      },
+      error: (error) => {
+        console.error(error);
+        this.toastService.error('ขายไม่สำเร็จ');
+      },
+    });
+  }
+
   columnDisplayNames: { [key: string]: string } = {
     name: 'Product Name',
     sku: 'SKU',
@@ -35,7 +59,8 @@ export class MainComponent {
     createdAt: 'Create at',
   };
 
-  currentPage = 1;
-  pageSize = 10;
-  totalPages = 1;
+  handleSelectChangeValue(event: string) {
+    this.filterListProductBy = event;
+    this.fetchListProduct();
+  }
 }

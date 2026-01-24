@@ -3,10 +3,7 @@ IF DB_ID(N'FASME') IS NULL
 BEGIN
     CREATE DATABASE FASME;
 END
-GO
-
 USE FASME;
-GO
 
 IF OBJECT_ID(N'dbo.LogEntries', N'U') IS NULL
 BEGIN
@@ -26,32 +23,31 @@ BEGIN
         CONSTRAINT PK_LogEntries PRIMARY KEY (id)
     );
 END
-GO
+
 
 IF OBJECT_ID(N'dbo.Products', N'U') IS NULL
 BEGIN
-    CREATE TABLE dbo.Products (
-        id          BIGINT IDENTITY(1,1) NOT NULL,
-        [name]      NVARCHAR(255) COLLATE Thai_CI_AS NOT NULL,
-        sku         NVARCHAR(20)  COLLATE Thai_CI_AS NULL,
-        price       DECIMAL(18,2) NOT NULL,
-        stock       INT NOT NULL,
-        category    NVARCHAR(30)  COLLATE Thai_CI_AS NULL,
-        created_at  DATETIMEOFFSET NOT NULL DEFAULT SYSDATETIMEOFFSET(),
-        updated_at  DATETIMEOFFSET NULL,
-        CONSTRAINT PK_Products PRIMARY KEY (id)
-    );
+	CREATE TABLE dbo.Products (
+	    id          BIGINT IDENTITY(1,1) NOT NULL,
+	    [name]      NVARCHAR(255) COLLATE Thai_CI_AS NOT NULL,
+	    sku         NVARCHAR(20)  COLLATE Thai_CI_AS NOT NULL,
+	    price       DECIMAL(18,2) NOT NULL,
+	    stock       INT NOT NULL,
+	    category    NVARCHAR(30)  COLLATE Thai_CI_AS NULL,
+	    created_at  DATETIMEOFFSET NOT NULL DEFAULT SYSDATETIMEOFFSET(),
+	    updated_at  DATETIMEOFFSET NULL,
+	
+	    CONSTRAINT PK_Products PRIMARY KEY (id),
+	    CONSTRAINT UQ_Products_SKU UNIQUE (sku)
+	);
 END
-GO
 
 IF NOT EXISTS (SELECT 1 FROM dbo.Products)
 BEGIN
     INSERT INTO dbo.Products ([name], sku, price, stock, category)
     VALUES
-    (N'Laptop Pro 15',      N'LP15-2024', 1999.99,  50,  N'Electronics'),
-    (N'Wireless Mouse',     N'WM-100',       29.99, 200,  N'Accessories'),
-    (N'Mechanical Keyboard',N'MK-200',       89.99, 150,  N'Accessories'),
-    (N'4K Monitor 27"',     N'4K27-2024',   399.99,  75,  N'Electronics'),
-    (N'USB-C Hub',          N'USBC-HUB1',    49.99, 300,  N'Accessories');
+    (N'ข้าวผัด', N'FOOD0001', 45,  20,  N'อาหาร'),
+    (N'น้ำส้ม', N'DRINK0001', 25, 50,  N'เครื่องดื่ม'),
+    (N'สบู่', N'UTILS0001', 35, 0,  N'ของใช้'),
+    (N'เสื้อผ้า', N'CLOTHES0001', 299, 5,  N'เสื้อผ้า');
 END
-GO

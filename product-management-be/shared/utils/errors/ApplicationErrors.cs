@@ -20,6 +20,18 @@ namespace Shared.ApplicationErrors
 
     }
 
+    [ExcludeFromCodeCoverage]
+    public class CannotUpdateStockErrorException(string message) : Exception(message)
+    {
+
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class NotEnoughProduct(string message) : Exception(message)
+    {
+
+    }
+
 }
 
 
