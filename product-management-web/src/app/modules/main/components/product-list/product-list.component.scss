@@ -5,8 +5,10 @@
 
 .table-container {
   background: #ffffff;
+  border-color: #e5e7eb;
+  border-width: 1px;
+  border-style: solid;
   border-radius: 8px;
-  padding: 12px;
 }
 
 .data-table {
@@ -15,7 +17,7 @@
   font-size: 14px;
 
   &__head {
-    background-color: #f5f7fa;
+    background-color: #72d572;
   }
 
   &__body {
@@ -54,8 +56,6 @@
     &--index {
       width: 60px;
       text-align: center;
-      font-weight: 500;
-      color: #6b7280;
     }
 
     &--action {

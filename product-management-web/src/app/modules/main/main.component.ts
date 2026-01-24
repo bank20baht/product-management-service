@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { ProductListComponent } from './components/product-list/product-list.component';
 import { Product } from '@/shared';
 import { ToastrService } from 'ngx-toastr';
 import { ProductService } from '@/services';
+import { ProductListComponent, ProductListFilterComponent } from './components';
 
 @Component({
   selector: 'pmw-main',
-  imports: [ProductListComponent],
+  imports: [ProductListComponent, ProductListFilterComponent],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
 })
@@ -16,8 +16,14 @@ export class MainComponent {
 
   listProduct: Product[] = [];
 
+  filterListProductBy: string | null = null;
+
   ngOnInit() {
-    this.productService.listProduct().subscribe({
+    this.fetchListProduct();
+  }
+
+  fetchListProduct() {
+    this.productService.listProduct(this.filterListProductBy).subscribe({
       next: (response) => {
         this.listProduct = response;
       },
@@ -35,7 +41,8 @@ export class MainComponent {
     createdAt: 'Create at',
   };
 
-  currentPage = 1;
-  pageSize = 10;
-  totalPages = 1;
+  handleSelectChangeValue(event: string) {
+    this.filterListProductBy = event;
+    this.fetchListProduct();
+  }
 }
