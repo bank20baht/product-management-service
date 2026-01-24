@@ -25,6 +25,10 @@ public class ExceptionHandlingMiddleware(RequestDelegate next)
         {
             await HandleValidationExceptionAsync(context, ex);
         }
+        catch (NotFoundException ex)
+        {
+            await HandleNotFoundExceptionAsync(context, ex);
+        }
         catch (SqlException ex)
         {
             await HandleDatabaseErrorExceptionAsync(context, ex);
@@ -33,6 +37,25 @@ public class ExceptionHandlingMiddleware(RequestDelegate next)
         {
             await HandleExceptionAsync(context, ex);
         }
+    }
+
+    private static Task HandleNotFoundExceptionAsync(HttpContext context, NotFoundException ex)
+    {
+        context.Response.ContentType = APPLICATION_JSON;
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+
+        var error_detail = new ProblemDetailResponse
+        {
+            code = $"SME{StatusCodes.Status404NotFound}",
+            desc = ex.Message
+        };
+
+        var error_object = JsonSerializer.Serialize(new ProblemObjectResponse
+        {
+            status = error_detail
+        });
+
+        return context.Response.WriteAsync(error_object);
     }
 
     private static Task HandleValidationExceptionAsync(HttpContext context, ValidationException exception)

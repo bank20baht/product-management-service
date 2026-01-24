@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using MediatR;
 using ProductManangent.Command;
 using ProductManangent.Dto;
@@ -11,6 +12,8 @@ public static class ProductController
     public static void UseProductController(this IEndpointRouteBuilder routes)
     {
         var productRoutes = routes.MapGroup("/api/products");
+
+        var semaphores = new ConcurrentDictionary<string, SemaphoreSlim>();
 
         productRoutes.MapPostWithCommonResponses("", async (AddProductRequestBodyDto body, IMediator mediator, CancellationToken cancellationToken) =>
         {
@@ -26,6 +29,26 @@ public static class ProductController
         {
             var response = await mediator.Send(new ListProductQuery(parameters), cancellationToken);
             return TypedResults.Ok(response);
+        });
+
+        productRoutes.MapPostWithCommonResponses("sell", async (SellProductRequestBodyDto body, IMediator mediator, CancellationToken cancellationToken) =>
+        {
+            var semaphore = semaphores.GetOrAdd(body.sku, new SemaphoreSlim(1, 1));
+            await semaphore.WaitAsync();
+            try
+            {
+                var response = await mediator.Send(new SellProductCommand(body), cancellationToken);
+                return TypedResults.Ok(response);
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                semaphore.Release();
+            }
+
         });
     }
 }

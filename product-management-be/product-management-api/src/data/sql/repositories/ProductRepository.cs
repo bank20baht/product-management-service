@@ -2,6 +2,7 @@ using Dapper;
 using ProductManangent.Dto;
 using ProductManangent.Entity;
 using ProductManangent.IRepository;
+using Shared.ApplicationErrors;
 using Shared.DatabaseContext;
 
 namespace ProductManangent.Repository;
@@ -46,6 +47,21 @@ public class ProductRepository(ISqlConnectionFactory connectionFactory) : IProdu
         throw new NotImplementedException();
     }
 
+    public async Task<Product?> GetProductBySkuAsync(string sku, CancellationToken cancellationToken)
+    {
+        await using var connection = _connectionFactory.CreateConnection();
+
+        var sql = @"SELECT * FROM Products WHERE sku = @sku";
+
+        var result = await connection.QueryFirstOrDefaultAsync<Product>(
+            sql,
+            new { sku }
+        );
+
+        return result;
+
+    }
+
     public async Task<bool> IsDuplicateSkuAsync(string sku, CancellationToken cancellationToken)
     {
         await using var connection = _connectionFactory.CreateConnection();
@@ -88,8 +104,34 @@ public class ProductRepository(ISqlConnectionFactory connectionFactory) : IProdu
         throw new NotImplementedException();
     }
 
-    public Task<bool> UpdateProductAsync(string productId, decimal quantity, CancellationToken cancellationToken)
+    public async Task<Product> SellProductStockAsync(string productId, decimal quantity, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        await using var connection = _connectionFactory.CreateConnection();
+
+        var sql = """
+            UPDATE Products
+            SET
+                stock = stock - @quantity,
+                updated_at = SYSDATETIMEOFFSET()
+            OUTPUT
+                INSERTED.id,
+                INSERTED.[name],
+                INSERTED.sku,
+                INSERTED.price,
+                INSERTED.stock,
+                INSERTED.category,
+                INSERTED.created_at,
+                INSERTED.updated_at
+            WHERE sku = @productId;
+            """;
+
+        var product = await connection.QuerySingleOrDefaultAsync<Product>(
+            sql,
+            new
+            {
+                productId,
+                quantity
+            }) ?? throw new NotFoundException("Product not found");
+        return product;
     }
 }
