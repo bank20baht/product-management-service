@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'pmw-product-list',
@@ -11,9 +11,6 @@ export class ProductListComponent {
   @Input() items!: any[];
   @Input() columnDisplayNames: { [key: string]: string } = {};
   @Input() clickRowCallBank!: (rowClicked: string) => void;
-  @Input() currentPage: number = 1;
-  @Input() totalPages: number = 1;
-  @Input() onPageChange!: (page: number) => void;
 
   columns: string[] = [];
 

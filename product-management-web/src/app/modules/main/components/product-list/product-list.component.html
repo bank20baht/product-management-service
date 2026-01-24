@@ -5,10 +5,7 @@
         <tr class="data-table__row data-table__row--head">
           <th class="data-table__cell data-table__cell--index">No.</th>
 
-          <th
-            class="data-table__cell"
-            *ngFor="let column of columns"
-          >
+          <th class="data-table__cell" *ngFor="let column of columns">
             {{ columnDisplayNames[column] || (column | titlecase) }}
           </th>
 
@@ -29,10 +26,7 @@
             {{ i + 1 }}
           </td>
 
-          <td
-            class="data-table__cell"
-            *ngFor="let column of columns"
-          >
+          <td class="data-table__cell" *ngFor="let column of columns">
             {{ item[column] }}
           </td>
 

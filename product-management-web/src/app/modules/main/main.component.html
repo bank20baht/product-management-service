@@ -1,7 +1,3 @@
 <p>main works!</p>
-<pmw-product-list
-  [items]="listProduct"
-  [columnDisplayNames]="columnDisplayNames"
-  [currentPage]="currentPage"
-  [totalPages]="totalPages"
-/>
+<pmw-product-list-filter (selectValueChange)="handleSelectChangeValue($event)" />
+<pmw-product-list [items]="listProduct" [columnDisplayNames]="columnDisplayNames" />
