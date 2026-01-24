@@ -1,6 +1,6 @@
 namespace ProductManangent.Dto;
 
-public class AddProductRequestResponseDto
+public class ProductRequestResponseDto
 {
     public string name { get; set; }
     public string sku { get; set; }
