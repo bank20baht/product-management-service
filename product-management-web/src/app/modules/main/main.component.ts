@@ -28,7 +28,7 @@ export class MainComponent {
 
   ngOnInit() {
     this.fetchListProduct();
-    this.sub = this.sseService.connect(`${environment}/api/sse/product`).subscribe({
+    this.sub = this.sseService.connect(`${environment.apiBaseUrl}/api/sse/product`).subscribe({
       next: (msg) => {
         this.fetchListProduct();
       },
