@@ -8,6 +8,7 @@ import {
   ProductListSummaryComponent,
 } from './components';
 import { Subscription } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'pmw-main',
@@ -27,7 +28,7 @@ export class MainComponent {
 
   ngOnInit() {
     this.fetchListProduct();
-    this.sub = this.sseService.connect('http://localhost:4000/api/sse/product').subscribe({
+    this.sub = this.sseService.connect(`${environment}/api/sse/product`).subscribe({
       next: (msg) => {
         this.fetchListProduct();
       },
