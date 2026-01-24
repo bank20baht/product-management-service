@@ -11,23 +11,10 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 export class ProductListComponent {
   @Input() items!: Product[];
   @Input() columnDisplayNames: { [key: string]: string } = {};
-  @Input() clickRowCallBank!: (rowClicked: string) => void;
 
   @Output() clickAction = new EventEmitter<string>();
 
   columns: (keyof Product)[] = [];
-
-  handleClickRow(rowClicked: string) {
-    if (this.clickRowCallBank) {
-      this.clickRowCallBank(rowClicked);
-    }
-  }
-
-  handleKeyPress(event: KeyboardEvent, groupId: string) {
-    if (event.key === 'Enter') {
-      this.handleClickRow(groupId);
-    }
-  }
 
   ngOnInit() {
     this.extractColumns();

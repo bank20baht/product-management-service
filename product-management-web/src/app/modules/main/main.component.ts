@@ -1,8 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { Product } from '@/shared';
+import {
+  AddNewProductRequestBodyDtoType,
+  FormFieldConfig,
+  FormsBuilderComponent,
+  Product,
+} from '@/shared';
 import { ToastrService } from 'ngx-toastr';
 import { ProductService, SseService } from '@/services';
 import {
+  AddProductFormComponent,
   ProductListComponent,
   ProductListFilterComponent,
   ProductListSummaryComponent,
@@ -12,7 +18,13 @@ import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'pmw-main',
-  imports: [ProductListComponent, ProductListFilterComponent, ProductListSummaryComponent],
+  imports: [
+    ProductListComponent,
+    ProductListFilterComponent,
+    ProductListSummaryComponent,
+    AddProductFormComponent,
+    FormsBuilderComponent,
+  ],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
 })
@@ -25,6 +37,14 @@ export class MainComponent {
   listProduct: Product[] = [];
 
   filterListProductBy: string | null = null;
+  formFields = formFields;
+  newProduct: AddNewProductRequestBodyDtoType = {
+    name: '',
+    sku: '',
+    price: 0,
+    stock: 0,
+    category: '',
+  };
 
   ngOnInit() {
     this.fetchListProduct();
@@ -45,6 +65,24 @@ export class MainComponent {
       },
       error: (error) => {
         console.error(error);
+      },
+    });
+  }
+
+  handleAddProductFormChange(event: AddNewProductRequestBodyDtoType) {
+    this.newProduct = event;
+    console.log(event);
+  }
+
+  handleClickAddButton() {
+    this.productService.addNewProduct(this.newProduct).subscribe({
+      next: () => {
+        this.fetchListProduct();
+        this.toastService.success('ขายสำเร็จ');
+      },
+      error: (error) => {
+        console.error(error);
+        this.toastService.error('ขายไม่สำเร็จ');
       },
     });
   }
@@ -76,3 +114,54 @@ export class MainComponent {
     this.fetchListProduct();
   }
 }
+
+export const formFields: FormFieldConfig[] = [
+  {
+    key: 'name',
+    label: 'ชื่อสินค้า',
+    type: 'text',
+    placeholder: 'กรอกชื่อสินค้า',
+    value: null,
+    validation: (value: string) => {
+      const isValidLength = value?.length >= 1;
+      return isValidLength;
+    },
+  },
+  {
+    key: 'sku',
+    label: 'SKU',
+    type: 'text',
+    placeholder: 'กรอก SKU',
+    value: null,
+    validation: (value: string) => {
+      const isValidLength = value?.length >= 3;
+      return isValidLength;
+    },
+  },
+  {
+    key: 'price',
+    label: 'ราคา',
+    type: 'text',
+    placeholder: 'กรอกราคา',
+    value: null,
+  },
+  {
+    key: 'stock',
+    label: 'สต๊อก',
+    type: 'text',
+    placeholder: 'กรอกสต๊อก',
+    value: null,
+  },
+  {
+    key: 'category',
+    label: 'หมวดหมู่',
+    type: 'select',
+    placeholder: 'เลือกหมวดหมู่',
+    value: null,
+    selectOptions: ['อาหาร', 'เครื่องดื่ม', 'ของใช้', 'เสื้อผ้า'],
+    validation: (value: string) => {
+      const isValidLength = value?.length >= 1;
+      return isValidLength;
+    },
+  },
+];

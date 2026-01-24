@@ -1,0 +1,57 @@
+<div class="field grid grid-cols-9">
+  <div class="col-span-3">
+    @for (field of fields; track field.key) {
+      <div>
+        {{ field.label }}
+      </div>
+
+      @if (field.type === 'text' || field.type === 'number') {
+        <input
+          [autocomplete]="'new-password'"
+          [id]="'field_' + field.key + '_' + timestamp"
+          aria-autocomplete="none"
+          [ngClass]="!isFieldValid(field) && field.touched ? 'input-error' : 'input'"
+          class="input w-full placeholder-gray-500"
+          [type]="field.type"
+          [ngModel]="field.value"
+          (ngModelChange)="onFieldChange(field.key, $event, field.type, $event, inputElem)"
+          (focus)="onFieldFocus(field.key, field.type)"
+          (blur)="onFieldBlur(field.key, field.type, field.value); markFieldAsTouched(field)"
+          [placeholder]="field.placeholder || ''"
+          [disabled]="field.disabled || false"
+          #inputElem
+        />
+        @if (!isFieldValid(field) && field.touched) {
+          <div class="text-red-500 text-sm mt-1">
+            {{ 'ข้อมูล ' + field.label + ' ไม่ถูกต้อง' }}
+          </div>
+        }
+      }
+
+      @if (field.type === 'select') {
+        <select
+          [ngClass]="!isFieldValid(field) && field.touched ? 'input-error' : 'input'"
+          class="select w-full"
+          [ngModel]="field.value"
+          (ngModelChange)="onFieldChange(field.key, $event, field.type)"
+          (focus)="onFieldFocus(field.key, field.type)"
+          (blur)="onFieldBlur(field.key, field.type, field.value); markFieldAsTouched(field)"
+          [disabled]="field.disabled || false"
+        >
+          @if (field.placeholder) {
+            <option value="" disabled selected>{{ field.placeholder }}</option>
+          }
+          <option value=""></option>
+          @for (option of field.selectOptions; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+        @if (!isFieldValid(field) && field.touched) {
+          <div class="text-red-500 text-sm mt-1">
+            {{ 'ข้อมูล ' + field.label + ' ไม่ถูกต้อง' }}
+          </div>
+        }
+      }
+    }
+  </div>
+</div>

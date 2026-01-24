@@ -1,0 +1,20 @@
+import { AddNewProductRequestBodyDtoType, FormsBuilderComponent } from '@/shared';
+import { Component, EventEmitter, Output } from '@angular/core';
+import { formFields } from '../../main.component';
+
+@Component({
+  selector: 'pmw-add-product-form',
+  imports: [FormsBuilderComponent],
+  templateUrl: './add-product-form.component.html',
+  styleUrl: './add-product-form.component.scss',
+})
+export class AddProductFormComponent {
+  formFields = formFields;
+
+  @Output() formValueChange = new EventEmitter<AddNewProductRequestBodyDtoType>();
+  @Output() clickAddProductButton = new EventEmitter<void>();
+
+  onFormValueChange(formData: AddNewProductRequestBodyDtoType): void {
+    this.formValueChange.emit(formData);
+  }
+}
