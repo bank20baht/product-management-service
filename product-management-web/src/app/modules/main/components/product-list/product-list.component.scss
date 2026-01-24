@@ -1,0 +1,85 @@
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-container {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  &__head {
+    background-color: #f5f7fa;
+  }
+
+  &__body {
+    .data-table__row {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background-color: #f0f4ff;
+      }
+
+      &:focus {
+        outline: none;
+        background-color: #e8efff;
+      }
+
+      &--last {
+        border-bottom: none;
+      }
+    }
+  }
+
+  &__row {
+    border-bottom: 1px solid #e5e7eb;
+
+    &--head {
+      cursor: default;
+    }
+  }
+
+  &__cell {
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+
+    &--index {
+      width: 60px;
+      text-align: center;
+      font-weight: 500;
+      color: #6b7280;
+    }
+
+    &--action {
+      width: 100px;
+      text-align: right;
+    }
+  }
+
+  &__action-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #dc2626;
+    }
+
+    &:active {
+      background-color: #b91c1c;
+    }
+  }
+}
