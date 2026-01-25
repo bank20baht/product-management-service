@@ -5,7 +5,7 @@ export type Product = {
   price: number;
   stock: number;
   category: string;
-  createAt: string;
+  createdAt: string;
 };
 
 export type SellProductRequestBodyDto = {

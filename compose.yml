@@ -1,23 +1,17 @@
 version: "3.9"
 
 services:
-  # sqlserver:
-  #   container_name: sql-server
-  #   image: mcr.microsoft.com/mssql/server:2022-latest
-  #   ports:
-  #     - "1433:1433"
-  #   environment:
-  #     ACCEPT_EULA: "Y"
-  #     SA_PASSWORD: "VeryStrongPassword@123"
-  #     MSSQL_PID: "Developer" 
-  #   volumes:
-  #     - mssql_data:/var/opt/mssql
-  #   healthcheck:
-  #     test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U SA -P \"$SA_PASSWORD\" -Q \"SELECT 1\" -No"]
-  #     interval: 10s
-  #     timeout: 5s
-  #     retries: 30
-  #     start_period: 20s
+  sqlserver:
+    container_name: sql-server
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "B&S#b%1|24?T"
+      MSSQL_PID: "Developer" 
+    volumes:
+      - mssql_data:/var/opt/mssql
 
   product-management-api:
     container_name: product-management.api
@@ -29,7 +23,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_HTTP_PORTS: "8080"
-      MS_SQL_URL: "Server=sqlserver,1433;Database=FASME;User Id=SA;Password=VeryStrongPassword@123;TrustServerCertificate=True;"
+      MS_SQL_URL: "Server=sqlserver,1433;Database=FASME;User Id=SA;Password=B&S#b%1|24?T;TrustServerCertificate=True;"
       CORS_ORIGIN: "http://localhost:4200"
     restart: always
 
