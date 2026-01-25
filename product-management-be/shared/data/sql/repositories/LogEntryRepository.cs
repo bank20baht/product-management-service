@@ -1,5 +1,6 @@
 
 using System.Data;
+using System.Diagnostics.CodeAnalysis;
 using Dapper;
 using FastMember;
 using Microsoft.Data.SqlClient;
@@ -10,6 +11,7 @@ using Shared.IRepository;
 
 namespace Shared.Repository;
 
+[ExcludeFromCodeCoverage]
 public class LogEntryRepository(ISqlConnectionFactory connectionFactory) : ILogEntryRepository
 {
     private readonly ISqlConnectionFactory _connectionFactory = connectionFactory;

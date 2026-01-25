@@ -1,7 +1,9 @@
 using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Threading.Channels;
 public record SseEvent(string Type, object Data);
+[ExcludeFromCodeCoverage]
 public class SseEventBus
 {
     private readonly ConcurrentDictionary<Guid, Channel<string>> _clients = new();

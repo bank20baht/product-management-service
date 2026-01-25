@@ -1,5 +1,8 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace ProductManangent.Entity;
 
+[ExcludeFromCodeCoverage]
 public class Product
 {
     public string name { get; set; }

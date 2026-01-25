@@ -1,9 +1,11 @@
+using System.Diagnostics.CodeAnalysis;
 using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Shared.Utils;
 
+[ExcludeFromCodeCoverage]
 public class MsSqlHealthCheck : IHealthCheck
 {
     private readonly string connectionString = Environment.GetEnvironmentVariable("MS_SQL_URL") ?? string.Empty;

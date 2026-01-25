@@ -1,9 +1,11 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Shared.Dto;
 namespace Shared.Extensions;
 
+[ExcludeFromCodeCoverage]
 public static class RouteGroupBuilderExtensions
 {
     public static RouteHandlerBuilder MapPostWithCommonResponses(

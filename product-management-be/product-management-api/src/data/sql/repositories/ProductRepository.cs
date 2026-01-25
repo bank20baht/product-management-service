@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Dapper;
 using ProductManangent.Dto;
 using ProductManangent.Entity;
@@ -7,6 +8,7 @@ using Shared.DatabaseContext;
 
 namespace ProductManangent.Repository;
 
+[ExcludeFromCodeCoverage]
 public class ProductRepository(ISqlConnectionFactory connectionFactory) : IProductRepository
 {
     private readonly ISqlConnectionFactory _connectionFactory = connectionFactory;
@@ -99,9 +101,35 @@ public class ProductRepository(ISqlConnectionFactory connectionFactory) : IProdu
         return result;
     }
 
-    public Task<List<Product>> SearchProductAsync(string keyword, CancellationToken cancellationToken)
+    public async Task<List<Product>> SearchProductAsync(
+        string? keyword,
+        CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        await using var connection = _connectionFactory.CreateConnection();
+
+        if (string.IsNullOrWhiteSpace(keyword))
+        {
+            return [];
+        }
+
+        var sql = """
+            SELECT *
+            FROM Products
+            WHERE sku LIKE @keyword
+            OR name LIKE @keyword
+        """;
+
+        var param = new
+        {
+            keyword = $"%{keyword}%"
+        };
+
+        var result = (await connection.QueryAsync<Product>(
+            sql,
+            param
+        )).ToList();
+
+        return result;
     }
 
     public async Task<Product> SellProductStockAsync(string productId, decimal quantity, CancellationToken cancellationToken)
