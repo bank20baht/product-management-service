@@ -2,7 +2,9 @@
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.05s ease;
   color: #ffffff;
 
   &:disabled {
@@ -11,23 +13,42 @@
     cursor: not-allowed;
     opacity: 0.7;
   }
-}
 
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+.btn-primary {
+  @extend .btn;
+
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #2563eb;
+
+  &:hover {
+    background-color: #1d4ed8;
+  }
+
+  &:active {
+    background-color: #1e40af;
+  }
+}
 .btn-submit {
   @extend .btn;
 
   margin-top: 8px;
-  padding: 10px 14px;
+  padding: 10px 16px;
   font-size: 14px;
   font-weight: 600;
-  background: #2563eb;
+  background-color: #16a34a;
 
   &:hover {
-    background: #1d4ed8;
+    background-color: #15803d;
   }
 
   &:active {
-    background: #1e40af;
+    background-color: #166534;
   }
 }
 

@@ -2,6 +2,7 @@ using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Shared.Extensions;
+using static ProductManangent.Configuration.JwtTokenConfiguration;
 
 namespace ProductManangent.Controller;
 

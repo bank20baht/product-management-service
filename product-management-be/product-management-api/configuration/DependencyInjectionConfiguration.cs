@@ -39,6 +39,7 @@ public static class DependencyInjectionConfiguration
         services.AddScoped<ISqlConnectionFactory, SqlConnectionFactory>();
         services.AddSingleton(configuration);
         services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<IUserPermissionRepository, UserPermissionRepository>();
 
         services.AddValidatorsFromAssemblyContaining<AddProductCommandValidator>();
     }

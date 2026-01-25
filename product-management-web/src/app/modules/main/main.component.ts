@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   AddNewProductRequestBodyDtoType,
   FormFieldConfig,
   FormsBuilderComponent,
   Product,
+  ButtonComponent,
 } from '@/shared';
 import { ToastrService } from 'ngx-toastr';
 import { ProductService, SseService } from '@/services';
@@ -15,6 +16,8 @@ import {
 } from './components';
 import { Subscription } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { DialogContainerComponent } from '@/shared/components/dialog-container/dialog-container.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'pmw-main',
@@ -23,6 +26,9 @@ import { environment } from '../../../environments/environment';
     ProductListFilterComponent,
     ProductListSummaryComponent,
     AddProductFormComponent,
+    DialogContainerComponent,
+    ButtonComponent,
+    TranslatePipe,
   ],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
@@ -34,6 +40,7 @@ export class MainComponent {
   private sub?: Subscription;
 
   listProduct: Product[] = [];
+  showCreateDialog = signal<boolean>(false);
 
   filterListProductBy: string | null = null;
 
@@ -74,22 +81,22 @@ export class MainComponent {
 
   handleClickAddButton() {
     this.productService.addNewProduct(this.newProduct).subscribe({
-      next: () => {
+      next: (res: Product) => {
         this.fetchListProduct();
-        this.toastService.success('ขายสำเร็จ');
+        this.toastService.success(`เพิ่มสินค้าใหม่ ${res.name} สำเร็จ`);
       },
       error: (error) => {
         console.error(error);
-        this.toastService.error('ขายไม่สำเร็จ');
+        this.toastService.error('เพิ่มสินค้าใหม่สไม่สำเร็จ');
       },
     });
   }
 
   async handleClickActionButton(sku: string) {
     this.productService.sellProduct(sku).subscribe({
-      next: () => {
+      next: (res: Product) => {
         this.fetchListProduct();
-        this.toastService.success('ขายสำเร็จ');
+        this.toastService.success(`ขาย ${res.name} สำเร็จ`);
       },
       error: (error) => {
         console.error(error);

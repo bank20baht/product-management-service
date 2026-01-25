@@ -1,25 +1,21 @@
-import { inject } from "@angular/core";
-import { CanActivateFn, Router } from "@angular/router";
+import { AuthenticationService } from '@/services';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
 
 export function RoleGuard(allowedRoles: string[]): CanActivateFn {
-    return (route, state) => {
-        const router = inject(Router);
-        // const employeeService = inject(EmployeeWrappperService);
-        // const user = employeeService.userValue;
+  return (route, state) => {
+    const router = inject(Router);
+    const authenService = inject(AuthenticationService);
+    const user = authenService.userValue;
 
-        // สมมติ user.application_function: string[] | undefined
-        // const userRoles = user?.application_function ?? [];
-
-        // const userRoles = [];
-
-        // const isAllowed = allowedRoles.some((role) => userRoles.includes(role));
-
-        // return isAllowed ? true : router.createUrlTree(['/denied']);
-        return true;
-    };
+    const userRoles = user?.application_function ?? [];
+    const isAllowed = allowedRoles.some((role) => userRoles.includes(role));
+    return isAllowed ? true : router.createUrlTree(['/login']);
+  };
 }
 
-export const enum ROLE_LIST {
-    SELLER = 'SELLER',
-    BUYER = 'BUYER',
+export const enum APPLICATE_LIST {
+  SELL = 'sell_product',
+  VIEW = 'view_data',
+  ADD = 'add_product',
 }

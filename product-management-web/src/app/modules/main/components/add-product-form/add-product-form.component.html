@@ -7,7 +7,13 @@
     (onFormValidStatusChange)="isOverrideFormsValid.set($event)"
   />
 
-  <pmw-button [type]="'submit'" [onDisabled]="!isOverrideFormsValid()" (onClick)="handleOnClick()">
-    {{ 'add-new-product.button.add-product' | translate }}
-  </pmw-button>
+  <div style="display: flex; flex-direction: row; justify-content: end">
+    <pmw-button
+      [type]="'submit'"
+      [onDisabled]="!isOverrideFormsValid()"
+      (onClick)="handleOnClick()"
+    >
+      {{ 'add-new-product.button.add-product' | translate }}
+    </pmw-button>
+  </div>
 </div>

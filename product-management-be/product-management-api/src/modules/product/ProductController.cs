@@ -4,6 +4,7 @@ using ProductManangent.Command;
 using ProductManangent.Dto;
 using ProductManangent.Query;
 using Shared.Extensions;
+using static ProductManangent.Configuration.JwtTokenConfiguration;
 
 namespace ProductManangent.Controller;
 
@@ -20,7 +21,7 @@ public static class ProductController
             var response = await mediator.Send(new AddProductCommand(body), cancellationToken);
             await bus.PublishAsync($"item-added{body.sku}");
             return TypedResults.Created("", response);
-        });
+        }).RequireAuthorization(FunctionRequire.VIEW_PRODUCT);
 
         productRoutes.MapListWithCommonResponses("", async (
             [AsParameters] ListProductQueryParams parameters,
@@ -30,7 +31,7 @@ public static class ProductController
         {
             var response = await mediator.Send(new ListProductQuery(parameters), cancellationToken);
             return TypedResults.Ok(response);
-        });
+        }).RequireAuthorization(FunctionRequire.ADD_PRODUCT);
 
         productRoutes.MapPostWithCommonResponses("sell", async (SellProductRequestBodyDto body, IMediator mediator, SseEventBus bus, CancellationToken cancellationToken) =>
         {
@@ -51,19 +52,19 @@ public static class ProductController
                 semaphore.Release();
             }
 
-        });
+        }).RequireAuthorization(FunctionRequire.SELL_PRODUCT);
 
         productRoutes.MapListWithCommonResponses("search", async ([AsParameters] SearchProductQueryParams parameters, IMediator mediator, CancellationToken cancellationToken) =>
         {
             var response = await mediator.Send(new SearchProductQuery(parameters), cancellationToken);
             return TypedResults.Ok(response);
-        });
+        }).RequireAuthorization(FunctionRequire.VIEW_PRODUCT);
 
         productRoutes.MapPutWithCommonResponses("bulk-price-update", async (List<UpdateProductPriceRequestBodyDto> body, IMediator mediator, SseEventBus bus, CancellationToken cancellationToken) =>
         {
             var response = await mediator.Send(new BulkUpdatePriceCommand(body), cancellationToken);
             await bus.PublishAsync($"item-update-price");
             return TypedResults.Ok(response);
-        });
+        }).RequireAuthorization(FunctionRequire.ADD_PRODUCT);
     }
 }

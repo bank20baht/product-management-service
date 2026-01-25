@@ -27,6 +27,7 @@
           @for (column of columns; track $index) {
             <td
               class="data-table__cell"
+              [width]="600"
               [class.data-table__cell--number]="column === 'price' || column === 'stock'"
             >
               @if (column === 'price') {

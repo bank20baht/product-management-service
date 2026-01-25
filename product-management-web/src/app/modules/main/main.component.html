@@ -1,9 +1,18 @@
 <div class="p-5 flex flex-col">
-  <pmw-add-product-form
-    (formValueChange)="handleAddProductFormChange($event)"
-    (clickAddProductButton)="handleClickAddButton()"
-  />
-  <pmw-product-list-filter (selectValueChange)="handleSelectChangeValue($event)" />
+  <pmw-dialog-container [isVisible]="showCreateDialog()" (closed)="showCreateDialog.set(false)">
+    <pmw-add-product-form
+      (formValueChange)="handleAddProductFormChange($event)"
+      (clickAddProductButton)="handleClickAddButton()"
+    />
+  </pmw-dialog-container>
+
+  <div style="display: flex; flex-direction: row; justify-content: space-between">
+    <pmw-product-list-filter (selectValueChange)="handleSelectChangeValue($event)" />
+    <pmw-button [type]="'primary'" (onClick)="showCreateDialog.set(true)">{{
+      'add-new-product.button.add-product' | translate
+    }}</pmw-button>
+  </div>
+
   <pmw-product-list
     [items]="listProduct"
     [columnDisplayNames]="columnDisplayNames"

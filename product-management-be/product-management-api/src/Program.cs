@@ -39,6 +39,7 @@ public static class Program
 
         app.UseProductController();
         app.UseServerSentEventController();
+        app.UseAuthenticationController();
 
         await app.RunAsync();
     }
