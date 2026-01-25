@@ -14,7 +14,7 @@
           class="input"
           [type]="field.type"
           [ngModel]="field.value"
-          (ngModelChange)="onFieldChange(field.key, $event, field.type, $event, inputElem)"
+          (ngModelChange)="onFieldChange(field.key, $event, field.type)"
           (blur)="markFieldAsTouched(field)"
           [placeholder]="field.placeholder || ''"
           [disabled]="field.disabled || false"

@@ -141,16 +141,22 @@ export const formFields: FormFieldConfig[] = [
   {
     key: 'price',
     label: 'ราคา',
-    type: 'text',
+    type: 'number',
     placeholder: 'กรอกราคา',
-    value: null,
+    value: 0,
+    validation: (value: number) => {
+      return value !== null && value >= 0;
+    },
   },
   {
     key: 'stock',
     label: 'สต๊อก',
-    type: 'text',
+    type: 'number',
     placeholder: 'กรอกสต๊อก',
-    value: null,
+    value: 0,
+    validation: (value: number) => {
+      return value !== null && value >= 0;
+    },
   },
   {
     key: 'category',

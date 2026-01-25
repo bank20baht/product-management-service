@@ -13,28 +13,27 @@ export class FormsBuilderComponent {
 
   @Output() formValueChange = new EventEmitter<any>();
   @Output() optionSelected = new EventEmitter<{ key: string; option: any }>();
-  @Output() fieldFocus = new EventEmitter<{ key: string; fieldType: string }>();
-  @Output() fieldBlur = new EventEmitter<{ key: string; fieldType: string; value: any }>();
   @Output() onFormValidStatusChange = new EventEmitter<boolean>();
 
   timestamp = Date.now();
 
-  onFieldChange(
-    key: string,
-    value: any,
-    type?: string,
-    event?: any,
-    inputElem?: HTMLInputElement,
-  ): void {
+  onFieldChange(key: string, value: any, type?: string): void {
     const field = this.fields.find((f) => f.key === key);
     if (!field) return;
 
-    const nextValue = field.format ? field.format(value) : value;
+    let nextValue = value;
+
+    if (type === 'number') {
+      nextValue = value === '' || value === null ? null : Number(value);
+    }
+
+    if (field.format) {
+      nextValue = field.format(nextValue);
+    }
 
     field.value = nextValue;
 
-    const formData = this.getFormData();
-    this.formValueChange.emit(formData);
+    this.formValueChange.emit(this.getFormData());
     this.isFormValid();
   }
 

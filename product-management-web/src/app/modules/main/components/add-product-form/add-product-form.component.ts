@@ -1,5 +1,5 @@
 import { AddNewProductRequestBodyDtoType, FormsBuilderComponent } from '@/shared';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, signal } from '@angular/core';
 import { formFields } from '../../main.component';
 
 @Component({
@@ -10,6 +10,7 @@ import { formFields } from '../../main.component';
 })
 export class AddProductFormComponent {
   formFields = formFields;
+  isOverrideFormsValid = signal<boolean>(false);
 
   @Output() formValueChange = new EventEmitter<AddNewProductRequestBodyDtoType>();
   @Output() clickAddProductButton = new EventEmitter<void>();
