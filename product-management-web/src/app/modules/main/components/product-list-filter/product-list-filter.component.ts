@@ -17,7 +17,7 @@ export class ProductListFilterComponent {
   formFields: FormFieldConfig[] = [
     {
       key: 'category',
-      label: 'หมวดหมู่',
+      label: '',
       type: 'select',
       placeholder: 'เลือกหมวดหมู่',
       value: null,

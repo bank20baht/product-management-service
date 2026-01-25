@@ -1,10 +1,11 @@
 import { ButtonComponent, FormFieldConfig, Product } from '@/shared';
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'pmw-product-list',
-  imports: [CommonModule, ButtonComponent],
+  imports: [CommonModule, ButtonComponent, TranslatePipe],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
 })
