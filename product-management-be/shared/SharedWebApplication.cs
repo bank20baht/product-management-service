@@ -1,9 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Shared.Configuration;
 using Shared.Controller;
 using Shared.Middleware;
-
+[ExcludeFromCodeCoverage]
 public static class SharedWebApplication
 {
     public static void ConfigureApp(WebApplication application)

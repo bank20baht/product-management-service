@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.IO.Compression;
 using System.Reflection;
 using MediatR;
@@ -15,6 +16,7 @@ using Shared.Utils;
 
 namespace Shared.Configuration;
 
+[ExcludeFromCodeCoverage]
 public static class SharedDependencyInjection
 {
     public static void ConfigureServices(IServiceCollection services)

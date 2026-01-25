@@ -1,8 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Channels;
 using Shared.Entity;
 
 namespace Shared.Logging;
 
+[ExcludeFromCodeCoverage]
 public class InMemoryLogQueue : ILogQueue
 {
     private readonly Channel<LogEntry> _channel;

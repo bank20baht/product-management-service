@@ -1,7 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using FluentValidation;
 
 namespace Shared.CustomValidator;
 
+[ExcludeFromCodeCoverage]
 public static class CustomeValidatorRules
 {
     public static IRuleBuilderOptions<T, int> ProductStockRule<T>(this IRuleBuilder<T, int> ruleBuilder)

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -6,6 +7,7 @@ using Shared.IRepository;
 
 namespace Shared.Logging;
 
+[ExcludeFromCodeCoverage]
 public class DbLogBackgroundService : BackgroundService
 {
     private readonly InMemoryLogQueue _queue;

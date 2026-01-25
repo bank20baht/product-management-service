@@ -52,5 +52,11 @@ public static class ProductController
             }
 
         });
+
+        productRoutes.MapListWithCommonResponses("search", async ([AsParameters] SearchProductQueryParams parameters, IMediator mediator, CancellationToken cancellationToken) =>
+        {
+            var response = await mediator.Send(new SearchProductQuery(parameters), cancellationToken);
+            return TypedResults.Ok(response);
+        });
     }
 }
