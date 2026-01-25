@@ -11,5 +11,10 @@
     <button class="lang-btn" [class.active]="currentLang === 'en'" (click)="switchLang('en')">
       EN
     </button>
+    <div style="padding: 5px; display: flex; flex-direction: row; gap: 10px">
+      <div style="margin: auto">Hello, {{ authenticationService.userData$()?.username }}</div>
+      <pmw-button [type]="'error'" (onClick)="handleClickLogout()"> Logout </pmw-button>
+    </div>
   </div>
 </nav>
+<router-outlet></router-outlet>

@@ -1,3 +1,3 @@
 export const environment = {
-  apiBaseUrl: 'http://localhost:4000',
+  apiBaseUrl: 'https://product-management-api.20baht.com',
 };

@@ -17,6 +17,8 @@ FROM base AS final
 WORKDIR /app
 
 COPY --from=publish /app/publish .
+COPY product-management-api/private.key /app/
+COPY product-management-api/public.key /app/
 
 ENV TZ='Asia/Bangkok'
 RUN apk add --no-cache tzdata

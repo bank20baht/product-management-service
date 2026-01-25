@@ -12,8 +12,9 @@ public static class JwtTokenConfiguration
 
     public static class FunctionRequire
     {
-        public const string OPAC = "BOPO_OPAC";
-        public const string MAPR = "BOPO_MAPR";
+        public const string SELL_PRODUCT = "SELL_PRODUCT";
+        public const string VIEW_PRODUCT = "VIEW_PRODUCT";
+        public const string ADD_PRODUCT = "ADD_PRODUCT";
     }
 
     public static void ConfigureServices(IServiceCollection services)
@@ -25,7 +26,7 @@ public static class JwtTokenConfiguration
         })
         .AddJwtBearer(SME_STOCK_AUTHENTICATION_SCHEMA, options =>
         {
-            var publicKey = File.ReadAllText("token-public.key");
+            var publicKey = File.ReadAllText("public.key");
             var rsa = RSA.Create();
             rsa.ImportFromPem(publicKey.ToCharArray());
 
@@ -55,20 +56,28 @@ public static class JwtTokenConfiguration
             };
         });
 
-        services.AddAuthorizationBuilder().AddPolicy(FunctionRequire.OPAC, policy =>
+        services.AddAuthorizationBuilder().AddPolicy(FunctionRequire.VIEW_PRODUCT, policy =>
         {
             policy.AuthenticationSchemes.Add(SME_STOCK_AUTHENTICATION_SCHEMA);
             policy.RequireAssertion(ctx =>
                 ctx.User.HasClaim(c => c.Type == "permissions" &&
-                                       string.Equals(c.Value, "OPAC", StringComparison.OrdinalIgnoreCase)));
+                                       string.Equals(c.Value, "view_data", StringComparison.OrdinalIgnoreCase)));
         });
 
-        services.AddAuthorizationBuilder().AddPolicy(FunctionRequire.MAPR, policy =>
+        services.AddAuthorizationBuilder().AddPolicy(FunctionRequire.ADD_PRODUCT, policy =>
         {
             policy.AuthenticationSchemes.Add(SME_STOCK_AUTHENTICATION_SCHEMA);
             policy.RequireAssertion(ctx =>
                 ctx.User.HasClaim(c => c.Type == "permissions" &&
-                                    string.Equals(c.Value, "MAPR", StringComparison.OrdinalIgnoreCase)));
+                                    string.Equals(c.Value, "add_product", StringComparison.OrdinalIgnoreCase)));
+        });
+
+        services.AddAuthorizationBuilder().AddPolicy(FunctionRequire.SELL_PRODUCT, policy =>
+        {
+            policy.AuthenticationSchemes.Add(SME_STOCK_AUTHENTICATION_SCHEMA);
+            policy.RequireAssertion(ctx =>
+                ctx.User.HasClaim(c => c.Type == "permissions" &&
+                                    string.Equals(c.Value, "sell_product", StringComparison.OrdinalIgnoreCase)));
         });
 
     }
