@@ -7,11 +7,11 @@
     (onFormValidStatusChange)="isOverrideFormsValid.set($event)"
   />
 
-  <button
-    class="product-form__submit"
-    [disabled]="!isOverrideFormsValid()"
-    (click)="clickAddProductButton.emit()"
+  <pmw-button
+    [type]="'submit'"
+    [onDisabled]="!isOverrideFormsValid()"
+    (onClick)="clickAddProductButton.emit()"
   >
     + Add Product
-  </button>
+  </pmw-button>
 </div>

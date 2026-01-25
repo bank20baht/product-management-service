@@ -1,10 +1,10 @@
-import { Product } from '@/shared';
+import { ButtonComponent, Product } from '@/shared';
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'pmw-product-list',
-  imports: [CommonModule],
+  imports: [CommonModule, ButtonComponent],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
 })

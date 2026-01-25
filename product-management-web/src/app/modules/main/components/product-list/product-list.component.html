@@ -42,13 +42,13 @@
           }
 
           <td class="data-table__cell data-table__cell--action">
-            <button
-              class="data-table__action-btn"
-              [disabled]="item.stock === 0"
-              (click)="clickAction.emit(item.sku)"
+            <pmw-button
+              [onDisabled]="item.stock === 0"
+              (onClick)="clickAction.emit(item.sku)"
+              [type]="'error'"
             >
               Sell
-            </button>
+            </pmw-button>
           </td>
         </tr>
       </tbody>
