@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Text;
 using Dapper;
 using ProductManangent.Dto;
 using ProductManangent.Entity;
@@ -44,9 +45,49 @@ public class ProductRepository(ISqlConnectionFactory connectionFactory) : IProdu
         return product;
     }
 
-    public Task<int> BulkUpdatePriceAsync(CancellationToken cancellationToken)
+    public async Task<int> BulkUpdatePriceAsync(
+        List<UpdateProductPriceRequestBodyDto> entity,
+        CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        if (entity is null || entity.Count == 0)
+            return 0;
+
+        await using var connection = _connectionFactory.CreateConnection();
+
+        var sql = new StringBuilder();
+        sql.AppendLine("UPDATE products");
+        sql.AppendLine("SET price = CASE sku");
+
+        for (var i = 0; i < entity.Count; i++)
+        {
+            sql.AppendLine($"WHEN @Sku{i} THEN @Price{i}");
+        }
+
+        sql.AppendLine("END");
+        sql.AppendLine("WHERE sku IN (");
+
+        for (var i = 0; i < entity.Count; i++)
+        {
+            sql.Append(i == 0 ? $"@Sku{i}" : $", @Sku{i}");
+        }
+
+        sql.AppendLine(");");
+
+        var parameters = new DynamicParameters();
+
+        for (var i = 0; i < entity.Count; i++)
+        {
+            parameters.Add($"Sku{i}", entity[i].sku);
+            parameters.Add($"Price{i}", entity[i].price);
+        }
+
+        return await connection.ExecuteAsync(
+            new CommandDefinition(
+                sql.ToString(),
+                parameters,
+                cancellationToken: cancellationToken
+            )
+        );
     }
 
     public async Task<Product?> GetProductBySkuAsync(string sku, CancellationToken cancellationToken)

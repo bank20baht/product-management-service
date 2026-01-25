@@ -10,5 +10,5 @@ public interface IProductRepository
     Task<Product> AddNewProductAsync(AddProductRequestBodyDto model, CancellationToken cancellationToken);
     Task<Product> SellProductStockAsync(string productId, decimal quantity, CancellationToken cancellationToken);
     Task<List<Product>> SearchProductAsync(string? keyword, CancellationToken cancellationToken);
-    Task<int> BulkUpdatePriceAsync(CancellationToken cancellationToken);
+    Task<int> BulkUpdatePriceAsync(List<UpdateProductPriceRequestBodyDto> entity, CancellationToken cancellationToken);
 }
