@@ -5,11 +5,12 @@ import {
   FormsBuilderComponent,
 } from '@/shared';
 import { Component, EventEmitter, Output, signal, ViewChild } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { single } from 'rxjs';
 
 @Component({
   selector: 'pmw-add-product-form',
-  imports: [FormsBuilderComponent, ButtonComponent],
+  imports: [FormsBuilderComponent, ButtonComponent, TranslatePipe],
   templateUrl: './add-product-form.component.html',
   styleUrl: './add-product-form.component.scss',
 })
@@ -32,7 +33,7 @@ export class AddProductFormComponent {
   formFields: FormFieldConfig[] = [
     {
       key: 'name',
-      label: 'ชื่อสินค้า',
+      label: 'add-new-product.forms.name',
       type: 'text',
       placeholder: 'กรอกชื่อสินค้า',
       value: '',
@@ -43,7 +44,7 @@ export class AddProductFormComponent {
     },
     {
       key: 'sku',
-      label: 'SKU',
+      label: 'add-new-product.forms.sku',
       type: 'text',
       placeholder: 'กรอก SKU',
       value: '',
@@ -54,7 +55,7 @@ export class AddProductFormComponent {
     },
     {
       key: 'price',
-      label: 'ราคา',
+      label: 'add-new-product.forms.price',
       type: 'number',
       placeholder: 'กรอกราคา',
       value: 0,
@@ -66,7 +67,7 @@ export class AddProductFormComponent {
     },
     {
       key: 'stock',
-      label: 'สต๊อก',
+      label: 'add-new-product.forms.stock',
       type: 'number',
       placeholder: 'กรอกสต๊อก',
       value: 0,
@@ -78,7 +79,7 @@ export class AddProductFormComponent {
     },
     {
       key: 'category',
-      label: 'หมวดหมู่',
+      label: 'add-new-product.forms.category',
       type: 'select',
       placeholder: 'เลือกหมวดหมู่',
       value: null,

@@ -1,0 +1,30 @@
+{
+  "app-name": "PRODUCTMAN",
+  "add-new-product.title": "Add New Product",
+
+  "add-new-product.forms.name": "Product Name",
+  "add-new-product.forms.sku": "SKU",
+  "add-new-product.forms.price": "Price",
+  "add-new-product.forms.stock": "Stock",
+  "add-new-product.forms.category": "Category",
+  "add-new-product.button.add-product": "+ Add Product",
+
+  "product-list-summary.total-amount": "Total Amount",
+  "product-list-summary.bath": "Baht",
+
+  "product-list.action-button": "Sell",
+
+  "No.": "No.",
+  "Product Name": "Product Name",
+  "SKU": "SKU",
+  "Price": "Price",
+  "Stock": "Stock",
+  "Category": "Category",
+  "Create at": "Create at",
+
+  "อาหาร": "Food",
+  "เครื่องดื่ม": "Drink",
+  "เสื้อผ้า": "Clothes",
+  "ของใช้": "Utensils",
+  "ทั้งหมด": "All"
+}
