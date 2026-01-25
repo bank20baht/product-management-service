@@ -4,7 +4,8 @@ import {
   FormFieldConfig,
   FormsBuilderComponent,
 } from '@/shared';
-import { Component, EventEmitter, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Output, signal, ViewChild } from '@angular/core';
+import { single } from 'rxjs';
 
 @Component({
   selector: 'pmw-add-product-form',
@@ -13,6 +14,7 @@ import { Component, EventEmitter, Output, signal } from '@angular/core';
   styleUrl: './add-product-form.component.scss',
 })
 export class AddProductFormComponent {
+  @ViewChild(FormsBuilderComponent) formsBuilder!: FormsBuilderComponent;
   isOverrideFormsValid = signal<boolean>(false);
 
   @Output() formValueChange = new EventEmitter<AddNewProductRequestBodyDtoType>();
@@ -20,6 +22,11 @@ export class AddProductFormComponent {
 
   onFormValueChange(formData: AddNewProductRequestBodyDtoType): void {
     this.formValueChange.emit(formData);
+  }
+
+  handleOnClick() {
+    this.clickAddProductButton.emit();
+    this.formsBuilder.clearForm();
   }
 
   formFields: FormFieldConfig[] = [

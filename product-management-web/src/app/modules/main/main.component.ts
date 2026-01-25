@@ -70,7 +70,6 @@ export class MainComponent {
 
   handleAddProductFormChange(event: AddNewProductRequestBodyDtoType) {
     this.newProduct = event;
-    console.log(event);
   }
 
   handleClickAddButton() {
