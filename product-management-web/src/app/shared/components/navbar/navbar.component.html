@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <div class="navbar__left">
+    <span class="logo">{{ 'app-name' | translate }}</span>
+  </div>
+
+  <div class="navbar__right">
+    <button class="lang-btn" [class.active]="currentLang === 'th'" (click)="switchLang('th')">
+      ไทย
+    </button>
+
+    <button class="lang-btn" [class.active]="currentLang === 'en'" (click)="switchLang('en')">
+      EN
+    </button>
+  </div>
+</nav>

@@ -2,7 +2,7 @@
   @for (field of fields; track field.key) {
     <div class="field-item">
       <div class="field-label">
-        {{ field.label }}
+        {{ field.label | translate }}
       </div>
 
       @if (field.type === 'text' || field.type === 'number') {
@@ -37,10 +37,10 @@
           [disabled]="field.disabled || false"
         >
           @if (field.placeholder) {
-            <option value="" disabled selected>{{ field.placeholder }}</option>
+            <option value="" disabled selected>{{ field.placeholder | translate }}</option>
           }
           @for (option of field.selectOptions; track option) {
-            <option [value]="option">{{ option }}</option>
+            <option [value]="option">{{ option | translate }}</option>
           }
         </select>
         @if (field.error && field.touched) {

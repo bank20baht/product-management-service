@@ -13,7 +13,7 @@ import { DialogService } from '@/services';
 import { ProblemObjectResponse } from '@/shared';
 
 @Injectable()
-export class CustomeInterceptor implements HttpInterceptor {
+export class CustomInterceptor implements HttpInterceptor {
   constructor(
     private readonly router: Router,
     private readonly dialogService: DialogService,
