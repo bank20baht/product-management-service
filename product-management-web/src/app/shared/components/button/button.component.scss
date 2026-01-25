@@ -1,0 +1,49 @@
+.btn {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  color: #ffffff;
+
+  &:disabled {
+    background-color: #9ca3af;
+    color: #e5e7eb;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+.btn-submit {
+  @extend .btn;
+
+  margin-top: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #2563eb;
+
+  &:hover {
+    background: #1d4ed8;
+  }
+
+  &:active {
+    background: #1e40af;
+  }
+}
+
+.btn-error {
+  @extend .btn;
+
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  background-color: #ef4444;
+
+  &:hover {
+    background-color: #dc2626;
+  }
+
+  &:active {
+    background-color: #b91c1c;
+  }
+}

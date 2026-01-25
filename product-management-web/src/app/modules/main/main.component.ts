@@ -1,8 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { Product } from '@/shared';
+import {
+  AddNewProductRequestBodyDtoType,
+  FormFieldConfig,
+  FormsBuilderComponent,
+  Product,
+} from '@/shared';
 import { ToastrService } from 'ngx-toastr';
 import { ProductService, SseService } from '@/services';
 import {
+  AddProductFormComponent,
   ProductListComponent,
   ProductListFilterComponent,
   ProductListSummaryComponent,
@@ -12,7 +18,12 @@ import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'pmw-main',
-  imports: [ProductListComponent, ProductListFilterComponent, ProductListSummaryComponent],
+  imports: [
+    ProductListComponent,
+    ProductListFilterComponent,
+    ProductListSummaryComponent,
+    AddProductFormComponent,
+  ],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
 })
@@ -25,6 +36,14 @@ export class MainComponent {
   listProduct: Product[] = [];
 
   filterListProductBy: string | null = null;
+
+  newProduct: AddNewProductRequestBodyDtoType = {
+    name: '',
+    sku: '',
+    price: 0,
+    stock: 0,
+    category: '',
+  };
 
   ngOnInit() {
     this.fetchListProduct();
@@ -45,6 +64,24 @@ export class MainComponent {
       },
       error: (error) => {
         console.error(error);
+      },
+    });
+  }
+
+  handleAddProductFormChange(event: AddNewProductRequestBodyDtoType) {
+    this.newProduct = event;
+    console.log(event);
+  }
+
+  handleClickAddButton() {
+    this.productService.addNewProduct(this.newProduct).subscribe({
+      next: () => {
+        this.fetchListProduct();
+        this.toastService.success('ขายสำเร็จ');
+      },
+      error: (error) => {
+        console.error(error);
+        this.toastService.error('ขายไม่สำเร็จ');
       },
     });
   }
@@ -72,7 +109,7 @@ export class MainComponent {
   };
 
   handleSelectChangeValue(event: string) {
-    this.filterListProductBy = event;
+    this.filterListProductBy = event === 'ทั้งหมด' ? '' : event;
     this.fetchListProduct();
   }
 }

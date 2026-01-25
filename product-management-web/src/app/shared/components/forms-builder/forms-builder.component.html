@@ -1,0 +1,54 @@
+<div class="field">
+  @for (field of fields; track field.key) {
+    <div class="field-item">
+      <div class="field-label">
+        {{ field.label }}
+      </div>
+
+      @if (field.type === 'text' || field.type === 'number') {
+        <input
+          [autocomplete]="'new-password'"
+          [id]="'field_' + field.key + '_' + timestamp"
+          aria-autocomplete="none"
+          [ngClass]="field.error && field.touched ? 'input-error' : 'input'"
+          class="input"
+          [type]="field.type"
+          [ngModel]="field.value"
+          (ngModelChange)="onFieldChange(field.key, $event, field.type)"
+          (blur)="markFieldAsTouched(field)"
+          [placeholder]="field.placeholder || ''"
+          [disabled]="field.disabled || false"
+          #inputElem
+        />
+        @if (field.error && field.touched) {
+          <div class="field-error">
+            {{ field.error }}
+          </div>
+        }
+      }
+
+      @if (field.type === 'select') {
+        <select
+          [ngClass]="field.error && field.touched ? 'input-error' : 'input'"
+          class="select"
+          [ngModel]="field.value"
+          (ngModelChange)="onFieldChange(field.key, $event, field.type)"
+          (blur)="markFieldAsTouched(field)"
+          [disabled]="field.disabled || false"
+        >
+          @if (field.placeholder) {
+            <option value="" disabled selected>{{ field.placeholder }}</option>
+          }
+          @for (option of field.selectOptions; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+        @if (field.error && field.touched) {
+          <div class="field-error">
+            {{ field.error }}
+          </div>
+        }
+      }
+    </div>
+  }
+</div>

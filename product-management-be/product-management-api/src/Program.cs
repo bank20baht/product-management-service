@@ -40,23 +40,6 @@ public static class Program
         app.UseProductController();
         app.UseServerSentEventController();
 
-        app.MapGet("events", static (CancellationToken ct) =>
-        {
-            return TypedResults.ServerSentEvents(GetHeartRate(ct));
-
-            static async IAsyncEnumerable<SseItem<int>> GetHeartRate([EnumeratorCancellation] CancellationToken cancellationToken)
-            {
-                while (cancellationToken.IsCancellationRequested is false)
-                {
-                    var heartRate = Random.Shared.Next(60, 100);
-                    yield return new SseItem<int>(heartRate, eventType: "heartRate");
-
-                    await Task.Delay(2000, cancellationToken);
-                }
-            }
-
-        });
-
         await app.RunAsync();
     }
 }

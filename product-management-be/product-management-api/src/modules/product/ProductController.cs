@@ -11,7 +11,7 @@ public static class ProductController
 {
     public static void UseProductController(this IEndpointRouteBuilder routes)
     {
-        var productRoutes = routes.MapGroup("/api/products");
+        var productRoutes = routes.MapGroup("/api/products").WithTags("[API] Product Management");
 
         var semaphores = new ConcurrentDictionary<string, SemaphoreSlim>();
 
