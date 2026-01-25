@@ -8,7 +8,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrl: './button.component.scss',
 })
 export class ButtonComponent {
-  @Input() type: 'submit' | 'error' = 'submit';
+  @Input() type: 'submit' | 'error' | 'primary' = 'submit';
   @Input() onDisabled: boolean = false;
   @Output() onClick = new EventEmitter<void>();
 
@@ -16,6 +16,7 @@ export class ButtonComponent {
     return {
       'btn-submit': this.type === 'submit',
       'btn-error': this.type === 'error',
+      'btn-primary': this.type === 'primary',
     };
   }
 }

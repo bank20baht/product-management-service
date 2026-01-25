@@ -1,0 +1,5 @@
+<div class="dialog-overlay" *ngIf="isVisible" (click)="onBackdropClick()">
+  <div class="dialog-container" (click)="$event.stopPropagation()" tabindex="0">
+    <ng-content></ng-content>
+  </div>
+</div>
