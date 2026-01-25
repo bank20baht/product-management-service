@@ -9,7 +9,7 @@ public static class ServerSentEventController
 {
     public static void UseServerSentEventController(this IEndpointRouteBuilder routes)
     {
-        var sseRoutes = routes.MapGroup("/api/sse");
+        var sseRoutes = routes.MapGroup("/api/sse").WithTags("[SSE] Server Sent Event Endpoint");
 
         sseRoutes.MapGet("product", static (SseEventBus bus, CancellationToken cancellationToken) =>
         {

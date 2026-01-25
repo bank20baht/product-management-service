@@ -1,7 +1,13 @@
-<pmw-product-list-filter (selectValueChange)="handleSelectChangeValue($event)" />
-<pmw-product-list
-  [items]="listProduct"
-  [columnDisplayNames]="columnDisplayNames"
-  (clickAction)="handleClickActionButton($event)"
-/>
-<pmw-product-list-summary [items]="listProduct" />
+<div class="p-5 flex flex-col gap-2">
+  <pmw-add-product-form
+    (formValueChange)="handleAddProductFormChange($event)"
+    (clickAddProductButton)="handleClickAddButton()"
+  />
+  <pmw-product-list-filter (selectValueChange)="handleSelectChangeValue($event)" />
+  <pmw-product-list
+    [items]="listProduct"
+    [columnDisplayNames]="columnDisplayNames"
+    (clickAction)="handleClickActionButton($event)"
+  />
+  <pmw-product-list-summary [items]="listProduct" />
+</div>

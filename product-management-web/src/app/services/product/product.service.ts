@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Product, SellProductRequestBodyDto } from '@/shared';
+import { AddNewProductRequestBodyDtoType, Product, SellProductRequestBodyDto } from '@/shared';
 
 @Injectable({
   providedIn: 'root',
@@ -27,6 +27,10 @@ export class ProductService {
       sku: sku,
       quantity: 1,
     };
-    return this.http.post<Product[]>(`${this.baseUrl}/${this.endpoint}/sell`, body);
+    return this.http.post<Product>(`${this.baseUrl}/${this.endpoint}/sell`, body);
+  }
+
+  addNewProduct(body: AddNewProductRequestBodyDtoType) {
+    return this.http.post<Product>(`${this.baseUrl}/${this.endpoint}`, body);
   }
 }

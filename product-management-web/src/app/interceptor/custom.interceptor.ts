@@ -17,14 +17,14 @@ export class CustomeInterceptor implements HttpInterceptor {
   constructor(
     private readonly router: Router,
     private readonly dialogService: DialogService,
-    private readonly loader: LoaderService
-  ) { }
+    private readonly loader: LoaderService,
+  ) {}
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     this.loader.show();
 
     request = request.clone({
-      withCredentials: true
+      withCredentials: true,
     });
 
     return next.handle(request).pipe(
@@ -39,7 +39,7 @@ export class CustomeInterceptor implements HttpInterceptor {
                 return { raw: txt } as any;
               }
             }),
-            switchMap((problem) => this.handleErrorAndMaybeRefresh(request, next, error, problem))
+            switchMap((problem) => this.handleErrorAndMaybeRefresh(request, next, error, problem)),
           );
         }
 
@@ -48,7 +48,7 @@ export class CustomeInterceptor implements HttpInterceptor {
       }),
       finalize(() => {
         this.loader.hide();
-      })
+      }),
     );
   }
 
@@ -56,25 +56,28 @@ export class CustomeInterceptor implements HttpInterceptor {
     request: HttpRequest<any>,
     next: HttpHandler,
     httpError: HttpErrorResponse,
-    problem?: ProblemObjectResponse | any
+    problem?: ProblemObjectResponse | any,
   ): Observable<HttpEvent<any>> {
     const errCode = problem?.status?.code ?? '';
     const errDesc = problem?.status?.desc ?? 'ERROR';
+    const errDescBadReq: string[] = problem?.errors ?? [''];
+    const messageBadReq = errDescBadReq.length > 0 ? errDescBadReq.join(', ') : '';
 
     if (httpError.status === 401 && errCode === 'FAIL_AUTHEN_OA') {
       this.dialogService.showError(`[${errCode}] ${errDesc}`);
-      return throwError(() => { });
+      return throwError(() => {});
     }
 
-    // if (httpError.status === 401) {
-    //   return this.handleTokenExpired(request, next);
-    // }
+    if (httpError.status === 400) {
+      this.dialogService.showError(`${messageBadReq}`);
+      return throwError(() => {});
+    }
 
     if (httpError.status !== 401) {
       this.dialogService.showError(`[${errCode}] ${errDesc}`);
-      return throwError(() => { });
+      return throwError(() => {});
     }
-    return throwError(() => { });
+    return throwError(() => {});
   }
 
   private normalizeError(err: any): ProblemObjectResponse | any {

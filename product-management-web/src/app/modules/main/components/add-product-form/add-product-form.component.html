@@ -1,0 +1,17 @@
+<div class="product-form">
+  <h2 class="product-form__title">Add New Product</h2>
+
+  <pmw-forms-builder
+    [fields]="formFields"
+    (formValueChange)="formValueChange.emit($event)"
+    (onFormValidStatusChange)="isOverrideFormsValid.set($event)"
+  />
+
+  <pmw-button
+    [type]="'submit'"
+    [onDisabled]="!isOverrideFormsValid()"
+    (onClick)="clickAddProductButton.emit()"
+  >
+    + Add Product
+  </pmw-button>
+</div>

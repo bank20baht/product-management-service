@@ -1,13 +1,1 @@
-<label for="categorySelect" class="sr-only"> หมวดหมู่สินค้า </label>
-<select
-  id="categorySelect"
-  class="select w-full"
-  [(ngModel)]="selectValue"
-  (ngModelChange)="onSelectValueChange($event)"
->
-  <option value="">ทั้งหมด</option>
-
-  @for (option of options; track option) {
-    <option [value]="option">{{ option }}</option>
-  }
-</select>
+<pmw-forms-builder [fields]="formFields" (formValueChange)="onSelectValueChange($event)" />
