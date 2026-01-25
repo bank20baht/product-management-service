@@ -17,6 +17,11 @@ export class FormsBuilderComponent {
   @Output() onFormValidStatusChange = new EventEmitter<boolean>();
 
   timestamp = Date.now();
+  showPassword = false;
+
+  togglePassword() {
+    this.showPassword = !this.showPassword;
+  }
 
   onFieldChange(key: string, value: any, type?: string): void {
     const field = this.fields.find((f) => f.key === key);
@@ -107,7 +112,7 @@ export class FormsBuilderComponent {
 export interface FormFieldConfig {
   key: string;
   label: string;
-  type: 'text' | 'select' | 'number';
+  type: 'text' | 'select' | 'number' | 'password';
   placeholder?: string;
   disabled?: boolean;
   errorDesc?: string;

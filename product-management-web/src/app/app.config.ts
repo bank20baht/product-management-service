@@ -23,7 +23,6 @@ export const appConfig: ApplicationConfig = {
     provideAnimations(),
     provideToastr({
       timeOut: 10000,
-      positionClass: 'toast-bottom-right',
     }),
     provideTranslateService({
       loader: provideTranslateHttpLoader({

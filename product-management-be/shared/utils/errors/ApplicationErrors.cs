@@ -32,6 +32,24 @@ namespace Shared.ApplicationErrors
 
     }
 
+    [ExcludeFromCodeCoverage]
+    public class DatabaseUpdateStatusErrorException(string message) : Exception(message)
+    {
+
+    }
+
+
+    [ExcludeFromCodeCoverage]
+    public class NotExistingUserErrorException(string message) : Exception(message)
+    {
+
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class RefreshTokenNotSameErrorException(string message) : Exception(message)
+    {
+
+    }
 }
 
 

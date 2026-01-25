@@ -55,6 +55,9 @@ public static class SharedDependencyInjection
         services.AddScoped<ILogEntryRepository, LogEntryRepository>();
         services.AddScoped<StartupDiagnostics>();
 
+        services.AddTransient<AccessTokenService>();
+        services.AddTransient<RefreshTokenService>();
+
         services.AddMemoryCache();
         services.AddSingleton<IStore, Store>();
 
