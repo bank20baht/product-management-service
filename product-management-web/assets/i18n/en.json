@@ -26,5 +26,8 @@
   "เครื่องดื่ม": "Drink",
   "เสื้อผ้า": "Clothes",
   "ของใช้": "Utensils",
-  "ทั้งหมด": "All"
+  "ทั้งหมด": "All",
+  "กรอกชื่อสินค้า": "Enter the product name",
+  "กรอกรหัสสินค้า": "Enter the SKU",
+  "เลือกหมวดหมู่": "Choose a category"
 }
