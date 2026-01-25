@@ -8,6 +8,8 @@
 .Microsoft.DotNet.ImageBuilder
 *.md
 
+.product-management-test/
+
 # Ignore git files and folders
 .git/
 .gitignore

@@ -52,5 +52,18 @@ public static class ProductController
             }
 
         });
+
+        productRoutes.MapListWithCommonResponses("search", async ([AsParameters] SearchProductQueryParams parameters, IMediator mediator, CancellationToken cancellationToken) =>
+        {
+            var response = await mediator.Send(new SearchProductQuery(parameters), cancellationToken);
+            return TypedResults.Ok(response);
+        });
+
+        productRoutes.MapPutWithCommonResponses("bulk-price-update", async (List<UpdateProductPriceRequestBodyDto> body, IMediator mediator, SseEventBus bus, CancellationToken cancellationToken) =>
+        {
+            var response = await mediator.Send(new BulkUpdatePriceCommand(body), cancellationToken);
+            await bus.PublishAsync($"item-update-price");
+            return TypedResults.Ok(response);
+        });
     }
 }

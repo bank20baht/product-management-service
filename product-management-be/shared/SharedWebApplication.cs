@@ -1,9 +1,11 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
+using Prometheus;
 using Shared.Configuration;
 using Shared.Controller;
 using Shared.Middleware;
-
+[ExcludeFromCodeCoverage]
 public static class SharedWebApplication
 {
     public static void ConfigureApp(WebApplication application)
@@ -25,6 +27,8 @@ public static class SharedWebApplication
                 await bootstrap.Configure();
             });
         });
+        application.UseMetricServer();
+        application.UseHttpMetrics();
 
         application.UseHealthCheckController();
     }

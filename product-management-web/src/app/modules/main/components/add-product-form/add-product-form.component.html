@@ -3,15 +3,11 @@
 
   <pmw-forms-builder
     [fields]="formFields"
-    (formValueChange)="formValueChange.emit($event)"
+    (formValueChange)="onFormValueChange($event)"
     (onFormValidStatusChange)="isOverrideFormsValid.set($event)"
   />
 
-  <pmw-button
-    [type]="'submit'"
-    [onDisabled]="!isOverrideFormsValid()"
-    (onClick)="clickAddProductButton.emit()"
-  >
+  <pmw-button [type]="'submit'" [onDisabled]="!isOverrideFormsValid()" (onClick)="handleOnClick()">
     + Add Product
   </pmw-button>
 </div>

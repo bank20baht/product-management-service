@@ -1,9 +1,11 @@
 
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.Data.SqlClient;
 using Shared.DatabaseContext;
 
 namespace ProductManangent.DatabaseContext;
 
+[ExcludeFromCodeCoverage]
 public class SqlConnectionFactory : ISqlConnectionFactory
 {
     private readonly string _connectionString = Environment.GetEnvironmentVariable("MS_SQL_URL") ?? string.Empty;

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.IO.Compression;
 using System.Reflection;
 using MediatR;
@@ -12,15 +13,17 @@ using Shared.PipelineBehaviors;
 using Shared.Repository;
 using Shared.Service;
 using Shared.Utils;
+using Prometheus;
 
 namespace Shared.Configuration;
 
+[ExcludeFromCodeCoverage]
 public static class SharedDependencyInjection
 {
     public static void ConfigureServices(IServiceCollection services)
     {
         services.AddHttpContextAccessor();
-
+        services.UseHttpClientMetrics();
         services.AddResponseCompression(options =>
         {
             options.EnableForHttps = true;

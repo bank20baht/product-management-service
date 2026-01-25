@@ -43,6 +43,18 @@ export class FormsBuilderComponent {
     this.isFormValid();
   }
 
+  clearForm(): void {
+    this.fields.forEach((field) => {
+      field.value = null;
+      field.error = null;
+      field.touched = false;
+    });
+
+    this.formValueChange.emit(this.getFormData());
+    this.onFormValidStatusChange.emit(false);
+    this.timestamp = Date.now();
+  }
+
   getFormData(): any {
     const formData: any = {};
     this.fields.forEach((field) => {

@@ -1,6 +1,9 @@
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace Shared.Entity;
 
+[ExcludeFromCodeCoverage]
 public class LogEntry
 {
     public string message { get; set; } = string.Empty;
