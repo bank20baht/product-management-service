@@ -16,7 +16,7 @@ public class AddProductCommandValidator : AbstractValidator<AddProductCommand>
         RuleFor(x => x.Body.price).ProductPriceRule();
         RuleFor(x => x.Body.stock).ProductStockRule();
         RuleFor(x => x.Body.sku)
-             .Must(x => x.Length > 3)
+             .Must(x => x.Length >= 3)
              .WithMessage("รหัสสินค้าต้องมีอย่างน้อย 3 ตัวอักษร")
              .MustAsync(BeUniqueSku)
              .WithMessage("SKU ซ้ำในระบบแล้ว");

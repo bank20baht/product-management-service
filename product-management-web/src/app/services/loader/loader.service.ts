@@ -35,11 +35,10 @@ export class LoaderService {
     overlayContainer.className = 'loading-overlay-container';
     overlayContainer.style.cssText = `
       position: fixed;
-      inset: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      right: 24px;
+      bottom: 24px;
       z-index: 999999;
+      pointer-events: none;
     `;
     overlayContainer.appendChild(domElement);
     document.body.appendChild(overlayContainer);

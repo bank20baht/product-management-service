@@ -10,7 +10,7 @@ export function RoleGuard(allowedRoles: string[]): CanActivateFn {
 
     const userRoles = user?.application_function ?? [];
     const isAllowed = allowedRoles.some((role) => userRoles.includes(role));
-    return isAllowed ? true : router.createUrlTree(['/denied']);
+    return isAllowed ? true : router.createUrlTree(['/login']);
   };
 }
 
