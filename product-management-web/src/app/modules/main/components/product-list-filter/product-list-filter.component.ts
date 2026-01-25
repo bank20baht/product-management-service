@@ -1,10 +1,11 @@
+import { FormFieldConfig, FormsBuilderComponent } from '@/shared';
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'pmw-product-list-filter',
-  imports: [CommonModule, FormsModule],
+  imports: [FormsBuilderComponent],
   templateUrl: './product-list-filter.component.html',
   styleUrl: './product-list-filter.component.scss',
 })
@@ -13,10 +14,20 @@ export class ProductListFilterComponent {
 
   selectValue: string = '';
 
-  options: string[] = ['อาหาร', 'เครื่องดื่ม', 'ของใช้', 'เสื้อผ้า'];
+  formFields: FormFieldConfig[] = [
+    {
+      key: 'category',
+      label: 'หมวดหมู่',
+      type: 'select',
+      placeholder: 'เลือกหมวดหมู่',
+      value: null,
+      selectOptions: ['ทั้งหมด', 'อาหาร', 'เครื่องดื่ม', 'ของใช้', 'เสื้อผ้า'],
+    },
+  ];
 
-  onSelectValueChange(category: string) {
-    this.selectValue = category;
-    this.selectValueChange.emit(category);
+  onSelectValueChange(data: { category: string }) {
+    console.log(data.category);
+    this.selectValue = data.category;
+    this.selectValueChange.emit(data.category);
   }
 }

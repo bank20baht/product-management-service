@@ -39,7 +39,6 @@
           @if (field.placeholder) {
             <option value="" disabled selected>{{ field.placeholder }}</option>
           }
-          <option value=""></option>
           @for (option of field.selectOptions; track option) {
             <option [value]="option">{{ option }}</option>
           }
