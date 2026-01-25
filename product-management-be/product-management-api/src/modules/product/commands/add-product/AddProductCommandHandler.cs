@@ -20,7 +20,7 @@ public class AddProductCommandHandler(IProductRepository productRepository) : IR
             price = result.price,
             stock = result.stock,
             category = result.category,
-            createdAt = result.created_at.ToString()
+            createdAt = result.created_at.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'")
         };
     }
 }

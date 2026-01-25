@@ -20,7 +20,7 @@ public class ListProductQueryHandler(IProductRepository productRepository) : IRe
             price = x.price,
             stock = x.stock,
             category = x.category,
-            createdAt = x.created_at.ToString()
+            createdAt = x.created_at.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'")
         }).ToList();
     }
 }
