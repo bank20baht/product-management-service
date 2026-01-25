@@ -18,4 +18,9 @@ export const routes: Routes = [
     path: 'login',
     loadComponent: () => import('./modules/login/login.component').then((m) => m.LoginComponent),
   },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./shared/pages/not-found/not-found.component').then((m) => m.NotFoundComponent),
+  },
 ];
