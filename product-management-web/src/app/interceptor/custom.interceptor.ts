@@ -9,7 +9,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable, catchError, finalize, from, map, switchMap, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { LoaderService } from '@/services/loader/loader.service';
-import { DialogService } from '@/services';
+import { AuthenticationService, DialogService } from '@/services';
 import { ProblemObjectResponse } from '@/shared';
 
 @Injectable()
@@ -19,6 +19,9 @@ export class CustomInterceptor implements HttpInterceptor {
     private readonly dialogService: DialogService,
     private readonly loader: LoaderService,
   ) {}
+
+  authenticationSerivce = inject(AuthenticationService);
+  userData$ = this.authenticationSerivce.userData$;
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     this.loader.show();
@@ -73,6 +76,10 @@ export class CustomInterceptor implements HttpInterceptor {
       return throwError(() => {});
     }
 
+    if (httpError.status === 401) {
+      return this.handleTokenExpired(request, next);
+    }
+
     if (httpError.status !== 401) {
       this.dialogService.showError(`[${errCode}] ${errDesc}`);
       return throwError(() => {});
@@ -92,46 +99,37 @@ export class CustomInterceptor implements HttpInterceptor {
     return err;
   }
 
-  // private handleTokenExpired(
-  //   request: HttpRequest<any>,
-  //   next: HttpHandler
-  // ): Observable<HttpEvent<any>> {
-  //   const refreshToken$ = this.authenticationService.refreshToken();
-  //   if (!refreshToken$) {
-  //     this.redirectToLogin();
-  //     return throwError(() => new Error('No refresh token available'));
-  //   }
+  private handleTokenExpired(
+    request: HttpRequest<any>,
+    next: HttpHandler,
+  ): Observable<HttpEvent<any>> {
+    const refreshToken$ = this.authenticationSerivce.refreshToken();
+    if (!refreshToken$) {
+      this.redirectToLogin();
+      return throwError(() => new Error('No refresh token available'));
+    }
 
-  //   return refreshToken$.pipe(
-  //     switchMap(() => {
-  //       const newRequest = request.clone({ withCredentials: true });
-  //       return next.handle(newRequest).pipe(
-  //         catchError((error: HttpErrorResponse) => {
-  //           if (error.status === 400 || error.status === 401) {
-  //             this.redirectToLogin();
-  //           }
-  //           return throwError(() => error);
-  //         })
-  //       );
-  //     }),
-  //     catchError((error) => {
-  //       // this.redirectToLogin();
-  //       return throwError(() => error);
-  //     })
-  //   );
-  // }
-
-  private redirectToLogin() {
-    // this.authenticationService.logout();
-    this.router.navigate(['signin']);
+    return refreshToken$.pipe(
+      switchMap(() => {
+        const newRequest = request.clone({ withCredentials: true });
+        return next.handle(newRequest).pipe(
+          catchError((error: HttpErrorResponse) => {
+            if (error.status === 400 || error.status === 401) {
+              this.redirectToLogin();
+            }
+            return throwError(() => error);
+          }),
+        );
+      }),
+      catchError((error) => {
+        // this.redirectToLogin();
+        return throwError(() => error);
+      }),
+    );
   }
 
-  private getEmployeeDataFromStorage(): any {
-    try {
-      const stored = localStorage.getItem('user') || sessionStorage.getItem('user');
-      return stored ? JSON.parse(stored) : null;
-    } catch {
-      return null;
-    }
+  private redirectToLogin() {
+    this.authenticationSerivce.logout();
+    this.router.navigate(['login']);
   }
 }

@@ -20,8 +20,8 @@ public class AccessTokenService
         var tokenDescriptor = new SecurityTokenDescriptor
         {
             SigningCredentials = signingCredentials,
-            Audience = "bfes-domain-service",
-            Issuer = "bfes-identity",
+            Audience = "sme-stock-domain-service",
+            Issuer = "sme-stock-identity",
             Expires = DateTime.UtcNow.AddMinutes(1),
             Subject = GenerateClaims(user)
         };

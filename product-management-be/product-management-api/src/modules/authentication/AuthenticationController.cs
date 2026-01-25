@@ -25,15 +25,19 @@ public static class AuthenticationController
 
             if (body.username == "admin")
             {
-                permission = ["sell_product", "view_data"];
+                permission = ["sell_product", "view_data", "add_product"];
             }
             else if (body.username == "user")
+            {
+                permission = ["view_data", "add_product"];
+            }
+            else if (body.username == "dealer")
             {
                 permission = ["view_data"];
             }
             else
             {
-                permission = [""];
+                throw new NotExistingUserErrorException($"ไม่พบผู้ใช้ {body.username} ในระบบ ดู account ที่ใช้ได้จาก github ของ repo นี้ครับ");
             }
 
             var allowFunctionJson = JsonSerializer.Serialize(permission,
@@ -112,11 +116,11 @@ public static class AuthenticationController
                 throw new RefreshTokenNotSameErrorException("Session หมดอายุ กรุณาเข้าสู่ระบบใหม่");
             }
 
-            var existingUser = await mediator.Send(new GetUserPermissionByUsernameQuery(body.oa_username), cancellationToken);
+            var existingUser = await mediator.Send(new GetUserPermissionByUsernameQuery(body.username), cancellationToken);
             if (existingUser == null)
             {
 
-                throw new NotExistingUserErrorException($"ไม่พบผู้ใช้ {body.oa_username} ในระบบ กรุณาเข้าสู่ระบบก่อน");
+                throw new NotExistingUserErrorException($"ไม่พบผู้ใช้ {body.username} ในระบบ กรุณาเข้าสู่ระบบก่อน");
 
             }
             // TODO: open in phase2
@@ -128,7 +132,7 @@ public static class AuthenticationController
             List<string> permissions = JsonSerializer.Deserialize<List<string>>(existingUser.allow_function ?? "") ?? [];
             var accessToken = accessTokenService.Create(new AuthenticationModel
             {
-                UserName = body.oa_username,
+                UserName = body.username,
                 Permissions = permissions
             });
 
