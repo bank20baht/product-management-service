@@ -27,11 +27,17 @@ export class FormsBuilderComponent {
       nextValue = value === '' || value === null ? null : Number(value);
     }
 
+    if (type === 'select') {
+      nextValue = value === '' || value === null ? null : value;
+    }
+
     if (field.format) {
       nextValue = field.format(nextValue);
     }
 
     field.value = nextValue;
+
+    this.validateField(field);
 
     this.formValueChange.emit(this.getFormData());
     this.isFormValid();
@@ -49,17 +55,26 @@ export class FormsBuilderComponent {
     this.optionSelected.emit({ key, option });
   }
 
-  isFieldValid(field: FormFieldConfig): boolean {
-    if (field.validation) {
-      return field.validation(field.value, this.fields);
-    }
-    return true;
-  }
-
   isFormValid(): boolean {
-    const valid = this.fields.every((field) => this.isFieldValid(field));
+    const valid = this.fields.every((field) => this.validateField(field));
     this.onFormValidStatusChange.emit(valid);
     return valid;
+  }
+
+  validateField(field: FormFieldConfig): boolean {
+    if (!field.validation) {
+      field.error = null;
+      return true;
+    }
+
+    const error = field.validation(field.value, this.fields);
+    field.error = error;
+
+    return !error;
+  }
+
+  isFieldValid(field: FormFieldConfig): boolean {
+    return this.validateField(field);
   }
 
   updateField(key: string, updates: Partial<FormFieldConfig>): void {
@@ -87,6 +102,7 @@ export interface FormFieldConfig {
   displayKey?: string;
   selectOptions?: any[];
   value?: any;
-  validation?: (value: any, fields: FormFieldConfig[]) => boolean;
+  error?: string | null;
+  validation?: (value: any, fields: FormFieldConfig[]) => string | null;
   format?: (value: any) => any;
 }

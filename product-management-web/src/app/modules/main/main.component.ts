@@ -121,10 +121,10 @@ export const formFields: FormFieldConfig[] = [
     label: 'ชื่อสินค้า',
     type: 'text',
     placeholder: 'กรอกชื่อสินค้า',
-    value: null,
-    validation: (value: string) => {
-      const isValidLength = value?.length >= 1;
-      return isValidLength;
+    value: '',
+    validation: (value) => {
+      if (!value) return 'กรุณากรอกชื่อสินค้า';
+      return null;
     },
   },
   {
@@ -132,10 +132,10 @@ export const formFields: FormFieldConfig[] = [
     label: 'SKU',
     type: 'text',
     placeholder: 'กรอก SKU',
-    value: null,
+    value: '',
     validation: (value: string) => {
-      const isValidLength = value?.length >= 3;
-      return isValidLength;
+      if (value.length < 3) return 'SKU ต้องยาวอย่างน้อย 3 ตัวอักษร';
+      return null;
     },
   },
   {
@@ -144,8 +144,10 @@ export const formFields: FormFieldConfig[] = [
     type: 'number',
     placeholder: 'กรอกราคา',
     value: 0,
-    validation: (value: number) => {
-      return value !== null && value >= 0;
+    validation: (value) => {
+      if (value === null) return 'กรุณากรอกจำนวนสต๊อก';
+      if (value < 0) return 'ราคาต้องมากกว่าหรือเท่ากับ 0';
+      return null;
     },
   },
   {
@@ -154,8 +156,10 @@ export const formFields: FormFieldConfig[] = [
     type: 'number',
     placeholder: 'กรอกสต๊อก',
     value: 0,
-    validation: (value: number) => {
-      return value !== null && value >= 0;
+    validation: (value) => {
+      if (value === null) return 'กรุณากรอกจำนวนสต๊อก';
+      if (value < 0) return 'สต๊อกต้องมากกว่าหรือเท่ากับ 0';
+      return null;
     },
   },
   {
@@ -165,9 +169,9 @@ export const formFields: FormFieldConfig[] = [
     placeholder: 'เลือกหมวดหมู่',
     value: null,
     selectOptions: ['อาหาร', 'เครื่องดื่ม', 'ของใช้', 'เสื้อผ้า'],
-    validation: (value: string) => {
-      const isValidLength = value?.length >= 1;
-      return isValidLength;
+    validation: (value: string | null) => {
+      if (value === null) return 'กรุณาเลือกหมวดหมู่';
+      return null;
     },
   },
 ];

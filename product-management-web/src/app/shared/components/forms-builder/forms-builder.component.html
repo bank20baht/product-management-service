@@ -10,7 +10,7 @@
           [autocomplete]="'new-password'"
           [id]="'field_' + field.key + '_' + timestamp"
           aria-autocomplete="none"
-          [ngClass]="!isFieldValid(field) && field.touched ? 'input-error' : 'input'"
+          [ngClass]="field.error && field.touched ? 'input-error' : 'input'"
           class="input"
           [type]="field.type"
           [ngModel]="field.value"
@@ -20,16 +20,16 @@
           [disabled]="field.disabled || false"
           #inputElem
         />
-        @if (!isFieldValid(field) && field.touched) {
+        @if (field.error && field.touched) {
           <div class="field-error">
-            {{ 'ข้อมูล ' + field.label + ' ไม่ถูกต้อง' }}
+            {{ field.error }}
           </div>
         }
       }
 
       @if (field.type === 'select') {
         <select
-          [ngClass]="!isFieldValid(field) && field.touched ? 'input-error' : 'input'"
+          [ngClass]="field.error && field.touched ? 'input-error' : 'input'"
           class="select"
           [ngModel]="field.value"
           (ngModelChange)="onFieldChange(field.key, $event, field.type)"
@@ -44,9 +44,9 @@
             <option [value]="option">{{ option }}</option>
           }
         </select>
-        @if (!isFieldValid(field) && field.touched) {
+        @if (field.error && field.touched) {
           <div class="field-error">
-            {{ 'ข้อมูล ' + field.label + ' ไม่ถูกต้อง' }}
+            {{ field.error }}
           </div>
         }
       }
