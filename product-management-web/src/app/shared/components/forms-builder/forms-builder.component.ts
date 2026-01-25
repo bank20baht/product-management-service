@@ -50,14 +50,6 @@ export class FormsBuilderComponent {
     this.optionSelected.emit({ key, option });
   }
 
-  onFieldFocus(key: string, fieldType: string): void {
-    this.fieldFocus.emit({ key, fieldType });
-  }
-
-  onFieldBlur(key: string, fieldType: string, value: any): void {
-    this.fieldBlur.emit({ key, fieldType, value });
-  }
-
   isFieldValid(field: FormFieldConfig): boolean {
     if (field.validation) {
       return field.validation(field.value, this.fields);
