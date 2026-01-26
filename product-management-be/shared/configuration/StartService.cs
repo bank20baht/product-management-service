@@ -35,7 +35,6 @@ public class StartupDiagnostics(ILogEntryRepository logEntryRepository, ISqlConn
             username = "SEVER",
             created_at_offset = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTimeOffset.UtcNow, "SE Asia Standard Time")
         };
-        Console.WriteLine(entryStart.message);
 
         await using var connection = _connectionFactory.CreateConnection();
         await connection.OpenAsync();
@@ -55,7 +54,6 @@ public class StartupDiagnostics(ILogEntryRepository logEntryRepository, ISqlConn
             username = "SEVER",
             created_at_offset = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTimeOffset.UtcNow, "SE Asia Standard Time")
         };
-        Console.WriteLine(entryDatabase.message);
 
         logEntries.Add(entryStart);
         logEntries.Add(entryDatabase);

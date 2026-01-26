@@ -6,7 +6,9 @@
     />
   </pmw-dialog-container>
 
-  <div style="display: flex; flex-direction: row; justify-content: space-between">
+  <div
+    style="display: flex; flex-direction: row; justify-content: space-between; align-items: center"
+  >
     <pmw-product-list-filter (selectValueChange)="handleSelectChangeValue($event)" />
     <pmw-button [type]="'primary'" (onClick)="showCreateDialog.set(true)">{{
       'add-new-product.button.add-product' | translate

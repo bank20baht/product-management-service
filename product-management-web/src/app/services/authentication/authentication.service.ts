@@ -62,7 +62,6 @@ export class AuthenticationService {
   }
 
   logout(): Observable<LogoutResponseBodyDto> {
-    console.log(`${this.baseUrl}/${this.endpoint}/logout`);
     return this.http
       .post<LogoutResponseBodyDto>(`${this.baseUrl}/${this.endpoint}/logout`, null)
       .pipe(

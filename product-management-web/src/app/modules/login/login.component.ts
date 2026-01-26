@@ -29,7 +29,6 @@ export class LoginComponent {
       })
       .subscribe({
         next: () => {
-          // จะ redirect หรือทำอะไรก็แล้วแต่
           this.router.navigate(['/']);
         },
         error: (err) => {

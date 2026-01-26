@@ -69,12 +69,8 @@ export class ProductListComponent {
       label: 'หมวดหมู่',
       type: 'select',
       placeholder: 'เลือกหมวดหมู่',
-      value: null,
+      value: '',
       selectOptions: ['ทั้งหมด', 'อาหาร', 'เครื่องดื่ม', 'ของใช้', 'เสื้อผ้า'],
-      validation: (value: string | null) => {
-        if (value === null) return 'กรุณาเลือกหมวดหมู่';
-        return null;
-      },
     },
   ];
 

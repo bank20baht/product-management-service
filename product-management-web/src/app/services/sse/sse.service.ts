@@ -11,9 +11,7 @@ export class SseService {
     return new Observable((observer) => {
       const source = new EventSource(url);
 
-      source.onopen = () => {
-        console.log('✅ SSE connected');
-      };
+      source.onopen = () => {};
 
       source.onmessage = (event) => {
         // 🔴 สำคัญมาก
@@ -29,7 +27,6 @@ export class SseService {
 
       return () => {
         source.close();
-        console.log('❌ SSE closed');
       };
     });
   }

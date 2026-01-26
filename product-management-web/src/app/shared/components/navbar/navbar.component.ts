@@ -22,7 +22,6 @@ export class NavbarComponent {
   }
 
   handleClickLogout() {
-    console.log('hello');
     this.authenticationService.logout().subscribe({
       next: () => {
         this.router.navigate(['/login']);

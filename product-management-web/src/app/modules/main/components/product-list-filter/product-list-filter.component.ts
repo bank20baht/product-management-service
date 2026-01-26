@@ -26,7 +26,6 @@ export class ProductListFilterComponent {
   ];
 
   onSelectValueChange(data: { category: string }) {
-    console.log(data.category);
     this.selectValue = data.category;
     this.selectValueChange.emit(data.category);
   }
