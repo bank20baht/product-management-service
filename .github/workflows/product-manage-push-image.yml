@@ -1,9 +1,8 @@
 name: Build & Push Frontend + Backend
 
 on:
-  push:
-    tags:
-      - "*"
+  release:
+    types: [published]
 
 jobs:
   frontend:
